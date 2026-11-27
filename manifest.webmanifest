@@ -1,0 +1,26 @@
+{
+  "name": "Parte Genesal",
+  "short_name": "Parte",
+  "description": "Parte de trabajo digital: lee la ficha, rellena el parte, firma y envía el PDF.",
+  "lang": "es",
+  "start_url": "parte.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f5f7",
+  "theme_color": "#c8102e",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "recibir",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [ { "name": "ficha", "accept": ["application/pdf", ".pdf"] } ]
+    }
+  }
+}

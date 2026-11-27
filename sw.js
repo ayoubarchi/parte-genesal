@@ -1,0 +1,42 @@
+/* Service worker de «Parte Genesal»
+   - Guarda la app en el móvil para que funcione SIN COBERTURA.
+   - Recibe las fichas PDF que se comparten desde WhatsApp (Compartir → Parte). */
+const VERSION = "parte-v0.6.1";
+const APP = ["./", "parte.html", "lector-fichas.js", "manifest.webmanifest", "icono-192.png", "icono-512.png",
+  "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "vendor/jspdf.umd.min.js", "vendor/html2canvas.min.js"];
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(APP)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== "compartidos").map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", e => {
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return;                       // mapas/rutas: directo a internet
+  // ficha compartida desde WhatsApp → se guarda y se abre la app
+  if (e.request.method === "POST" && url.pathname.endsWith("/recibir")) { e.respondWith(recibir(e.request)); return; }
+  if (e.request.method !== "GET" || url.pathname.includes("/api/")) return; // la búsqueda en carpetas del PC: nunca en caché
+  // la app: se sirve de lo guardado (rápido y sin cobertura) y se actualiza por detrás
+  e.respondWith(caches.open(VERSION).then(async c => {
+    const guardado = await c.match(e.request, { ignoreSearch: true });
+    const red = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => null);
+    return guardado || (await red) || new Response("Sin conexión", { status: 503 });
+  }));
+});
+
+async function recibir(req) {
+  try {
+    const datos = await req.formData();
+    const c = await caches.open("compartidos");
+    let i = 0;
+    for (const f of datos.getAll("ficha")) {
+      if (!f || typeof f === "string") continue;
+      await c.put(new Request(`compartido/${Date.now()}_${i++}`),
+        new Response(f, { headers: { "Content-Type": "application/pdf", "X-Nombre": encodeURIComponent(f.name || "ficha.pdf") } }));
+    }
+  } catch (err) { /* si falla, la app se abre igual */ }
+  return Response.redirect("parte.html?compartido=1", 303);
+}
