@@ -135,7 +135,7 @@
 </head>
 <body>
 <header>
-  <h1>Parte Genesal · v0.16</h1>
+  <h1>Parte Genesal · v0.17</h1>
   <nav class="vistas">
     <button id="nv-inicio" onclick="vista('inicio')"><span class="ic">🏠</span>Inicio</button>
     <button id="nv-cal" onclick="vista('cal')"><span class="ic">📅</span>Calendario</button>
@@ -1805,6 +1805,31 @@ pintarCal=function(){_pintarCalM();if(innerWidth<480)document.querySelectorAll("
   #fichaInfo::after{content:"▾ ver detalles de la ficha";position:absolute;right:0;bottom:0;left:0;text-align:right;background:linear-gradient(transparent,#f0f7f2 45%);padding:10px 8px 2px;font-size:11px;color:var(--ok)}
   #fichaInfo.abierta{max-height:none} #fichaInfo.abierta::after{content:none}}`;document.head.appendChild(s);
   $("fichaInfo").addEventListener("click",e=>{if(e.target.tagName!=="A")$("fichaInfo").classList.toggle("abierta")})})();
+
+/* ================= v0.17 · INSTALAR LA APP EN EL MÓVIL (29/11) ================= */
+(function(){
+  const enApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(enApp) return;                                   // ya está instalada: no se enseña nada
+  let aviso=null;
+  const box=document.createElement("div");
+  box.id="instalarBox";
+  box.style.cssText="margin:8px 0;padding:10px 12px;border:2px solid var(--rojo,#c8102e);border-radius:10px;background:#fff5f6;font-size:14px";
+  const ua=navigator.userAgent;
+  const enWhats=/WhatsApp|FBAN|FBAV|Instagram|; wv\)/i.test(ua);
+  const samsung=/SamsungBrowser/i.test(ua);
+  const pintar=()=>{
+    if(aviso){box.innerHTML=`<b>📲 Instala la app en el móvil</b><br><small>Funciona sin cobertura y aparece en «Compartir» de WhatsApp.</small>
+      <button class="pbtn" style="display:block;width:100%;margin-top:8px;background:var(--rojo,#c8102e);color:#fff;font-weight:700;padding:12px" id="btnInstalar">📲 Instalar Parte Genesal</button>`;
+      $("btnInstalar").onclick=async()=>{aviso.prompt();const r=await aviso.userChoice;aviso=null;if(r.outcome==="accepted")box.remove();else pintar()};}
+    else if(enWhats) box.innerHTML=`<b>📲 Para instalarla</b><br><small>Estás dentro de WhatsApp. Toca <b>⋮ → Abrir en Chrome</b> y desde Chrome sale el botón «Instalar».</small>`;
+    else if(samsung) box.innerHTML=`<b>📲 Para instalarla</b><br><small>En Samsung Internet: toca <b>☰ → Añadir página a → Pantalla de inicio</b>. Mejor aún: ábrela en <b>Chrome</b>.</small>`;
+    else box.innerHTML=`<b>📲 Para instalarla</b><br><small>En Chrome: toca <b>⋮</b> (arriba a la derecha) → <b>Instalar aplicación</b>. Si solo sale «Añadir a pantalla de inicio», recarga la página una vez y vuelve a mirar.</small>`;
+  };
+  addEventListener("beforeinstallprompt",e=>{e.preventDefault();aviso=e;pintar()});
+  addEventListener("appinstalled",()=>box.remove());
+  const h=document.getElementById("nomTec"); const sitio=h&&h.closest("h2");
+  if(sitio&&location.protocol==="https:"){sitio.after(box);pintar();}
+})();
 </script>
 </body>
 </html>
