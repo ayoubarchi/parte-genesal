@@ -1,7 +1,7 @@
 /* Service worker de «Parte Genesal»
    - Guarda la app en el móvil para que funcione SIN COBERTURA.
    - Recibe las fichas PDF que se comparten desde WhatsApp (Compartir → Parte). */
-const VERSION = "parte-v0.6.1";
+const VERSION = "parte-v0.16";
 const APP = ["./", "parte.html", "lector-fichas.js", "manifest.webmanifest", "icono-192.png", "icono-512.png",
   "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "vendor/jspdf.umd.min.js", "vendor/html2canvas.min.js"];
 
@@ -18,7 +18,7 @@ self.addEventListener("fetch", e => {
   if (url.origin !== location.origin) return;                       // mapas/rutas: directo a internet
   // ficha compartida desde WhatsApp → se guarda y se abre la app
   if (e.request.method === "POST" && url.pathname.endsWith("/recibir")) { e.respondWith(recibir(e.request)); return; }
-  if (e.request.method !== "GET" || url.pathname.includes("/api/")) return; // la búsqueda en carpetas del PC: nunca en caché
+  if (e.request.method !== "GET" || url.pathname.includes("/api/") || url.pathname.endsWith("dias.json")) return; // carpetas del PC y días de Sandra: nunca en caché
   // la app: se sirve de lo guardado (rápido y sin cobertura) y se actualiza por detrás
   e.respondWith(caches.open(VERSION).then(async c => {
     const guardado = await c.match(e.request, { ignoreSearch: true });

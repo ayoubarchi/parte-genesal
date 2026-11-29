@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -72,19 +72,184 @@
     .ph{display:flex!important}
   }
   .ph{display:none;justify-content:space-between;align-items:center;border-bottom:2px solid var(--acc);margin-bottom:6px;padding-bottom:4px}
+  /* ===== vistas: inicio · calendario · parte ===== */
+  body:not(.v-parte) main, body:not(.v-parte) .pbtn{display:none!important}
+  .vista{display:none;max-width:980px;margin:0 auto;padding:14px} body.v-inicio #inicio, body.v-cal #cal, body.v-mat #matnave, body.v-fin #finvista{display:block}
+  .guardado{position:fixed;right:12px;bottom:12px;z-index:30;background:var(--ok);color:#fff;border-radius:20px;padding:6px 12px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+  .guardado.on{opacity:.95} @media (max-width:600px){.guardado{bottom:100px}}
+  /* v0.14 · Inicio limpio: filas compactas de la semana, horas plegadas */
+  #inicio h2{font-size:18px} #inicio .lista{padding:10px 12px} #inicio h3{font-size:14px;margin:0 0 6px}
+  .sem{border-top:1px solid #eee;font-size:13.5px} .sem:first-of-type{border-top:none}
+  .sem>summary,div.sem{display:grid;grid-template-columns:52px 1fr auto;gap:6px;align-items:center;padding:7px 0;cursor:pointer;list-style:none}
+  .sem>summary::-webkit-details-marker{display:none}
+  .sem .sd{font-weight:700;color:var(--mut);font-size:12px} .sem.hoy .sd{color:var(--acc)}
+  .sem .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600} .sem .sk{font-size:11.5px;color:var(--mut);white-space:nowrap}
+  .sem .sdet{font-size:12px;color:var(--mut);padding:0 0 8px 58px;line-height:1.4}
+  #horasBox details{margin-top:8px} #horasBox summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--acc);padding:4px 0}
+  #hx_tot .lista{margin:0!important;padding:8px 10px!important;background:#f7f7f9!important;border:none}
+  #hx_tot button{padding:6px 10px;font-size:13px}
+  /* Finalizados en el móvil: botones en una fila, sin montarse */
+  #finLista .it .t{flex:1 1 100%;font-size:14px;line-height:1.35} #finLista .it .t small{font-size:12px}
+  #finLista .it button{flex:1 1 0;min-width:0;padding:7px 2px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #finLista .it button:last-child{flex:0 0 42px}
+  .est{white-space:nowrap}
+  .mic{margin-top:6px} .mic.on{background:var(--acc);color:#fff;border-color:var(--acc);animation:lat 1s infinite} @keyframes lat{50%{opacity:.6}}
+  .est{display:inline-block;font-size:11px;border-radius:10px;padding:1px 8px;margin-left:4px} .est.env{background:#e8f5ec;color:var(--ok)} .est.gen{background:#fff4e5;color:var(--warn)}
+  tr.cogido td{background:#e8f5ec;text-decoration:line-through;color:var(--mut)} #matTabla input[type=checkbox]{width:22px;height:22px}
+  #matTabla td input:not([type=checkbox]){padding:4px}
+  @media print{body.v-mat header,body.v-mat #matnave .calbar button,body.v-mat #matnave .row{display:none!important}}
+  nav.vistas{display:flex;gap:6px} nav.vistas button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .entradas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px}
+  .entrada{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:left;cursor:pointer;font-size:15px}
+  .entrada b{display:block;font-size:20px;margin-bottom:6px} .entrada:hover{border-color:var(--acc)}
+  .calbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px} .calbar h2{margin:0 auto 0 0;font-size:18px;text-transform:capitalize}
+  .mes{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .mes .dn{font-size:11px;color:var(--mut);text-align:center;text-transform:uppercase}
+  .dia{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:92px;padding:4px;font-size:12px;overflow:hidden}
+  .dia.fuera{opacity:.45} .dia.hoy{border:2px solid var(--acc)} .dia.finde{background:#fafafa}
+  .dia .n{font-weight:600;font-size:12px} .dia .nota{color:var(--mut);font-size:10.5px;line-height:1.2;margin:2px 0}
+  .dia.sel{outline:3px solid #1a3a8a}
+  .tj{display:block;width:100%;text-align:left;margin:2px 0;padding:3px 5px;border-radius:5px;font-size:11px;line-height:1.2;background:#fdecee;border:1px solid #f3c3ca;color:var(--ink)}
+  .tj.hecho{background:#e8f5ec;border-color:#bfe0c9} .tj.multi{background:#eef4ff;border-color:#c9d8f5}
+  .lista{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px}
+  .lista h3{font-size:14px;margin:0 0 6px} .it{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .it:first-of-type{border-top:none} .it .t{flex:1 1 260px} .it small{color:var(--mut)} .it input[type=date]{width:auto}
+  .it button{padding:5px 9px;font-size:13px}
+  @media (max-width:600px){.dia{min-height:64px}.tj{font-size:10px;padding:2px 3px}.vista{padding:8px}}
+  /* ===== MÓVIL (Android): barra de pestañas abajo, botones grandes, sin columnas apretadas ===== */
+  @media (max-width:600px){
+    nav.vistas{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);box-shadow:0 -2px 8px rgba(0,0,0,.06);padding:6px 4px calc(6px + env(safe-area-inset-bottom));gap:3px}
+    nav.vistas button{flex:1 1 0;border:none;border-radius:12px;padding:8px 2px;min-height:62px;font-size:12.5px;font-weight:600;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+    nav.vistas button .ic{font-size:24px;line-height:1}
+    body{padding-bottom:92px}
+    body:not(.v-parte) header{padding:0;border:none;min-height:0} body:not(.v-parte) header>:not(nav){display:none!important} /* fuera del parte solo queda la barra de abajo */
+    .it{gap:6px} .it .t{flex:1 1 100%} .it button{flex:1 1 0;padding:10px 6px;font-size:14px}
+    .it label{flex:1 1 100%;justify-content:space-between}
+    .dia{min-height:58px;padding:2px;border-radius:6px} .dia .nota{display:none}
+    .tj{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:9.5px;padding:2px}
+    .calbar h2{font-size:16px;flex:1 1 auto} .calbar button{padding:8px 10px}
+    .entrada{padding:16px} .entrada b{font-size:18px}
+    #matTabla td{padding:8px 4px;font-size:14px} #matTabla input[type=checkbox]{width:26px;height:26px}
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>Parte Genesal · v0.6</h1>
-  <select id="selFicha" onchange="cargarFicha()" style="width:auto;max-width:330px"></select>
-  <button onclick="$('filePDF').click()" title="Elegir el PDF de la ficha (o compártelo desde WhatsApp, o arrástralo aquí)">📎 Ficha PDF</button>
+  <h1>Parte Genesal · v0.16</h1>
+  <nav class="vistas">
+    <button id="nv-inicio" onclick="vista('inicio')"><span class="ic">🏠</span>Inicio</button>
+    <button id="nv-cal" onclick="vista('cal')"><span class="ic">📅</span>Calendario</button>
+    <button id="nv-mat" onclick="vista('mat')"><span class="ic">📦</span>Material</button>
+    <button id="nv-parte" onclick="vista('parte')"><span class="ic">📝</span>Parte</button>
+    <button id="nv-fin" onclick="vista('fin')"><span class="ic">✔</span>Finalizados</button>
+  </nav>
+  <select id="selFicha" class="pbtn" onchange="cargarFicha()" style="width:auto;max-width:330px"></select>
+  <button class="pbtn" onclick="$('filePDF').click()" title="Elegir el PDF de la ficha (o compártelo desde WhatsApp, o arrástralo aquí)">📎 Ficha PDF</button>
   <button id="btnBuscar" onclick="buscarFichas(true)" title="Mira en entrantes/ y en Descargas si hay fichas PDF nuevas" hidden>📥 Fichas nuevas</button>
   <input type="file" id="filePDF" accept="application/pdf,.pdf" multiple hidden onchange="abrirPDFs([...this.files]);this.value=''">
-  <button onclick="revisar()">✔ Revisar</button>
-  <button onclick="verPDF()">📄 Ver PDF</button>
-  <button class="pri" onclick="enviar()">✉ Enviar</button>
+  <button class="pbtn" onclick="revisar()">✔ Revisar</button>
+  <button class="pbtn" onclick="verPDF()">📄 Ver PDF</button>
+  <button class="pri pbtn" onclick="enviar()">✉ Enviar</button>
 </header>
+<div class="vista" id="inicio">
+  <h2 style="margin:6px 0 0">Hola, <span id="nomTec">técnico</span> 👋 <a href="#" onclick="cambiarTecnico();return false" style="font-size:12px;font-weight:400">cambiar</a></h2>
+  <div id="inicioHoy" class="lista"></div>
+  <div class="lista" id="horasBox"><h3>⏱️ Fichajes y horas extra</h3>
+    <details id="hx_form"><summary>＋ Apuntar horas</summary>
+    <div class="g" style="margin-top:8px">
+      <label>Día <input type="date" id="hx_dia" onchange="pintarTrabajosHx()"></label>
+      <label>Trabajo <select id="hx_trab"></select></label>
+      <label>Horas <input id="hx_h" inputmode="decimal" placeholder="p. ej. 2 o 1,5"></label>
+      <label>Tipo <select id="hx_tipo"><option>Hora extra</option><option>Nocturno</option><option>Guardia</option><option>Avería fuera de horario</option><option>Festivo / fin de semana</option><option>Otro</option></select></label>
+      <label>Entrada (opcional) <input type="time" id="hx_ent"></label>
+      <label>Salida (opcional) <input type="time" id="hx_sal"></label>
+    </div>
+    <label style="margin-top:8px">Motivo / notas <input id="hx_mot" placeholder="p. ej. avería, el cliente pidió quedarse, viaje de vuelta…"></label>
+    <div class="row" style="margin-top:8px"><button class="pri" onclick="guardarHoraExtra()">💾 Apuntar</button></div>
+    </details>
+    <details id="hx_histBox"><summary>Ver histórico</summary><div id="hx_tot" style="margin-top:6px"></div><div id="hx_hist" style="margin-top:6px"></div></details>
+  </div>
+</div>
+<div class="vista" id="cal">
+  <div class="calbar">
+    <button onclick="moverMes(-1)">◀</button><h2 id="calTit"></h2><button onclick="moverMes(1)">▶</button>
+    <button onclick="calMes=null;pintarCal()">Hoy</button>
+    <button onclick="buscarFichas(true).then(pintarCal)">📥 Buscar fichas nuevas</button>
+    <button onclick="$('filePDF').click()">📎 Añadir ficha PDF</button>
+    <button class="pri" onclick="abrirNuevaFicha(calSel)">➕ Ficha a mano</button>
+  </div>
+  <div class="mes" id="calMes"></div>
+  <div class="lista" id="calDia"></div>
+  <div class="lista" id="calSinDia"></div>
+</div>
+<div class="vista" id="matnave">
+  <div class="calbar">
+    <button onclick="moverSemana(-7)">◀</button><h2 id="matTit"></h2><button onclick="moverSemana(7)">▶</button>
+    <button onclick="matLunes=null;pintarMaterial()">Esta semana</button>
+    <button onclick="window.print()">🖨 Imprimir</button>
+  </div>
+  <div class="lista" id="matResumen"></div>
+  <div class="lista"><h3 id="matPendTit">⏳ Material pendiente de cargar</h3>
+    <table><tbody id="matTabla"></tbody></table>
+    <div class="row" style="margin-top:8px"><button onclick="addExtraMat()">+ Añadir algo más</button></div>
+  </div>
+  <div class="lista" id="matCogBox"><h3 id="matCogTit">✔ Ya cargado</h3>
+    <table><tbody id="matCogTabla"></tbody></table>
+    <div class="row" style="margin-top:8px"><button onclick="limpiarMarcas()">Desmarcar todo</button></div>
+  </div>
+  <div class="lista" id="matNo"></div>
+</div>
+<div class="vista" id="finvista">
+  <div class="calbar"><h2>✔ Partes finalizados</h2></div>
+  <div class="lista"><input id="finBuscar" placeholder="Buscar por nº de parte, grupo, cliente, población…" oninput="pintarFinalizados()"></div>
+  <div id="finLista"></div>
+  <div class="lista" id="copiaSeg"><h3>💾 Guardado y copia de seguridad</h3>
+    <div id="estadoGuardado"><small>Comprobando…</small></div>
+    <div class="row" style="margin-top:8px">
+      <button class="pri" onclick="exportarCopia()">⬇ Hacer copia de seguridad</button>
+      <button onclick="$('fileCopia').click()">⬆ Recuperar una copia</button>
+      <input type="file" id="fileCopia" accept=".json,application/json" hidden onchange="importarCopia(this.files[0]);this.value=''">
+    </div>
+    <small>La copia es un archivo con <b>todo</b>: fichas, calendario, material marcado, borradores, numeración y los PDF de los partes. Guárdalo en tu Google Drive («Guardar en Drive» al compartir). Si cambias de móvil o se borra la app, lo recuperas con «Recuperar una copia».</small>
+  </div>
+</div>
+<div class="envio" id="setupTec"><div>
+  <h3>👷 Tus datos de técnico</h3>
+  <small>Solo la primera vez. Se guardan en este móvil y los puedes cambiar luego en Inicio («cambiar»).</small>
+  <div class="g" style="margin-top:8px">
+    <label>Tu nombre <input id="st_nom" placeholder="p. ej. Ayoub"></label>
+    <label>Tus siglas (las de tu talonario) <input id="st_sig" placeholder="p. ej. AAK" style="text-transform:uppercase" maxlength="6"></label>
+    <label>Último nº de parte que has enviado <input id="st_num" inputmode="numeric" placeholder="p. ej. 321"></label>
+  </div>
+  <small id="st_ej"></small>
+  <button class="bt pri" onclick="guardarTecnico()">💾 Guardar</button>
+</div></div>
+<div class="envio" id="pideDia"><div>
+  <h3>📅 ¿Qué día es este trabajo?</h3>
+  <small>He leído la ficha. Dime el día (el que te ha dicho la oficina) para ponerla en el calendario y en el material de esa semana.</small>
+  <div id="diaLista"></div>
+  <button class="bt pri" onclick="guardarDias()">💾 Guardar en el calendario</button>
+  <button class="bt" onclick="$('pideDia').classList.remove('on')">Ahora no (queda en «Fichas sin día»)</button>
+</div></div>
+<div class="envio" id="nuevaFicha"><div>
+  <h3>➕ Nueva ficha / trabajo</h3>
+  <small>Para una avería o un trabajo que no ha mandado Sandra. Rellena lo que sepas: nada es obligatorio.</small>
+  <div class="g" style="margin-top:8px">
+    <label>Día <input type="date" id="nf_dia"></label>
+    <label>Tipo <select id="nf_tipo"><option value="ave">Avería</option><option value="mto">Mantenimiento</option><option value="corr">Acciones correctivas</option><option value="pem">Puesta en marcha</option><option value="rev">Revisión</option></select></label>
+    <label>Grupo / código <input id="nf_grupo" placeholder="GEN-1234"></label>
+    <label>kVA <input id="nf_kva" placeholder="250 kVA"></label>
+    <label>Cliente <input id="nf_cliente"></label>
+    <label>Contacto / teléf. <input id="nf_contacto"></label>
+    <label>Correo del cliente <input id="nf_email"></label>
+    <label>Dirección <input id="nf_dir"></label>
+    <label>Población / CP <input id="nf_pob"></label>
+  </div>
+  <label style="margin-top:8px">¿Para qué es? (avería, motivo, notas) <textarea id="nf_motivo" style="min-height:60px"></textarea></label>
+  <label style="margin-top:8px">Material (opcional, una línea por cosa: cantidad · referencia · descripción) <textarea id="nf_mat" style="min-height:60px" placeholder="1 · MRS0113 · Filtro de combustible&#10;5 · · Anticongelante (L)"></textarea></label>
+  <button class="bt pri" onclick="guardarFichaManual()">💾 Guardar ficha</button>
+  <button class="bt" onclick="$('nuevaFicha').classList.remove('on')">Cancelar</button>
+</div></div>
 <div class="offline">Sin cobertura: puedes seguir trabajando. Los km se calculan cuando vuelva la conexión.</div>
 <div class="envio" id="envio"><div>
   <h3>Enviar el parte <span id="envN"></span></h3>
@@ -152,6 +317,7 @@
       <label>Combustible principal % <input id="cpri" inputmode="numeric"></label>
     </div>
     <div class="need noprint">● Lo mides tú · las casillas de cambio se marcan solas según los materiales</div>
+    <button class="noprint mic" onclick="dictarMedidas()">🎤 Dictar medidas</button>
   </section>
 
   <section><h2>Cuadro · baterías · funcionamiento</h2>
@@ -200,10 +366,8 @@
       <input id="pendTxt" placeholder="¿Qué queda pendiente y por qué?" oninput="genTexto()" style="margin-top:6px">
     </div>
     <label style="margin-top:10px">Texto del parte (se genera solo; puedes retocarlo)
-      <textarea id="obs"></textarea></label>
-    <ol class="partes noprint"><li>Lo que se ha hecho, según los materiales (+ lo extra)</li><li>Las pruebas que marques (en vacío, con carga, conmutación) + siempre niveles de aceite y anticongelante</li><li>Lo que queda pendiente</li><li>Conclusión: cómo queda el grupo</li></ol>
-    <label style="margin-top:8px">Acciones próxima visita <textarea id="prox" style="min-height:50px"></textarea></label>
-  </section>
+      <textarea id="obs"></textarea></label>    <ol class="partes noprint"><li>Lo que se ha hecho, según los materiales (+ lo extra)</li><li>Las pruebas que marques (en vacío, con carga, conmutación) + siempre niveles de aceite y anticongelante</li><li>Lo que queda pendiente</li><li>Conclusión: cómo queda el grupo</li></ol>
+    <label style="margin-top:8px">Acciones próxima visita <textarea id="prox" style="min-height:50px"></textarea></label>  </section>
 
   <section><h2>Desplazamiento</h2>
     <div class="g">
@@ -221,7 +385,7 @@
 
   <section><h2>Firmas</h2>
     <div class="sig">
-      <div><b>Técnico Genesal</b><canvas id="sigT"></canvas><button class="noprint" onclick="clearSig('sigT')">Borrar</button></div>
+      <div><b>Técnico Genesal</b><canvas id="sigT"></canvas><div class="row noprint"><button onclick="clearSig('sigT')">Borrar</button><button onclick="guardarMiFirma()">💾 Guardar como mi firma</button><button onclick="ponerMiFirma()">✍ Poner mi firma</button></div><small class="noprint" id="firmaInfo"></small></div>
       <div><b>Cliente</b><canvas id="sigC"></canvas><button class="noprint" onclick="clearSig('sigC')">Borrar</button>
         <div class="g" style="margin-top:6px"><label>Nombre <input id="cnom"></label><label>DNI <input id="cdni"></label></div></div>
     </div>
@@ -231,7 +395,7 @@
       <input id="omail" placeholder="correo de la oficina SAT" onchange="localStorage.setItem('omail',this.value)"></label>
   </section>
 
-  <section class="noprint"><h2>Partes enviados (numeración AAK)</h2>
+  <section class="noprint"><h2>Partes enviados (tu numeración)</h2>
     <ul id="hist"></ul>
     <div class="num">El nº del parte nuevo = último enviado + 1. Si hay un error, pulsa «cambiar» en la cabecera o quita el parte de esta lista.</div>
   </section>
@@ -249,11 +413,14 @@ const OP_OTRAS=["Puesta en carga y comprobación funcionamiento","Comprobación 
    km = ida redondeada al entero superior (×2) · horas = ida redondeada a la hora superior, mínimo 1 (×2) */
 const ORIGEN={txt:"Nave SAT Genesal · Pol. Ind. La Garena, Alcalá de Henares",q:["Polígono Industrial La Garena, Alcalá de Henares","La Garena, Alcalá de Henares, Madrid"]};
 const geoCache=(()=>{try{return JSON.parse(localStorage.getItem("geoCache"))||{}}catch(e){return {}}})(); // se recuerda: menos consultas
-async function geocode(qs){
+const normT=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+async function geocode(qs,ciudad){
   for(const q of qs){ if(!q) continue; if(geoCache[q]) return geoCache[q];
     try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=es&q="+encodeURIComponent(q));
-      const j=await r.json(); const cp=(q.match(/\b\d{5}\b/)||[])[0];
-      const hit=(cp&&j.find(x=>x.address&&x.address.postcode===cp))||(!cp&&j[0]);
+      const j=await r.json(); const cp=(q.match(/\b\d{5}\b/)||[])[0], c=normT(ciudad);
+      // sin CP: solo vale un resultado que esté en ESA ciudad (antes cogía una calle igual en otro pueblo)
+      const enCiudad=x=>{const a=x.address||{};return [a.city,a.town,a.village,a.municipality].some(v=>v&&(normT(v)===c||normT(v).includes(c)||c.includes(normT(v))))};
+      const hit=(cp&&j.find(x=>x.address&&x.address.postcode===cp))||(!cp&&c&&j.find(enCiudad))||(!cp&&!c&&j[0]);
       if(hit){geoCache[q]={lat:+hit.lat,lon:+hit.lon,name:hit.display_name,cp:hit.address&&hit.address.postcode,q};
         try{localStorage.setItem("geoCache",JSON.stringify(geoCache))}catch(e){} return geoCache[q];}}catch(e){}
     await new Promise(r=>setTimeout(r,1100)); }
@@ -272,7 +439,7 @@ async function rutaPara(dir,pob){
   const esCalle=/^(c\/|calle|avda?\.?|avenida|p[ºo]\.?|paseo|plaza|pza\.?|ctra\.?|carretera|camino|ronda|traves[ií]a|pol[ií]gono|vial|cam[ií])\s/i.test(dir)||/\d/.test(dir);
   const calles=esCalle?[`${limpia}, ${pob}`,`${sinExtra}, ${pob}`,sinExtra.replace(/\s\d+.*$/,"")+`, ${pob}`]:[];
   // si la ficha trae CP, solo vale una calle de ese CP; si no la hay, se usa el centro del CP
-  const dest=await geocode([...calles,cpF?`${cpF}, España`:"",pob.replace(/\b\d{5}\b/,"").trim()]);
+  const dest=await geocode([...calles,cpF?`${cpF}, España`:"",pob.replace(/\b\d{5}\b/,"").trim()],pob.replace(/\b\d{5}\b/,"").trim());
   const ori=await geocode(ORIGEN.q);
   if(!dest||!ori) return {error:"No encuentro la dirección: escribe los km a mano."};
   try{
@@ -282,7 +449,7 @@ async function rutaPara(dir,pob){
     const hr=ruta.duration/3600, ent=Math.floor(hr), min=(hr-ent)*60;
     const km=Math.ceil(ruta.distance/1000), h=Math.max(1,min>=15?ent+1:ent);
     const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-    const info=`● Ruta en coche: <b>${ORIGEN.txt}</b> → <b>${e(dest.name.split(",").slice(0,4).join(","))}</b> = ${(ruta.distance/1000).toFixed(1)} km · ${ent} h ${Math.round(min)} min (ida). Redondeado: ${km} km y ${h} h.${/^\d{5}, España$/.test(dest.q)?(esCalle?` ⚠️ No encuentro «${e(sinExtra)}» en el CP ${cpF}: uso el centro del CP.`:` (La ficha no trae calle, solo el centro «${e(dir)}»: uso el centro del CP ${cpF}.)`):""}`;
+    const info=`● Ruta en coche: <b>${ORIGEN.txt}</b> → <b>${e(dest.name.split(",").slice(0,4).join(","))}</b> = ${(ruta.distance/1000).toFixed(1)} km · ${ent} h ${Math.round(min)} min (ida). Redondeado: ${km} km y ${h} h.${/^\d{5}, España$/.test(dest.q)?(esCalle?` ⚠️ No encuentro «${e(sinExtra)}» en el CP ${cpF}: uso el centro del CP.`:` (La ficha no trae ${dir?`calle, solo el centro «${e(dir)}»`:"dirección"}: uso el centro del CP ${cpF}.)`):(!cpF&&normT(dest.q)===normT(pob)?` ⚠️ No encuentro la calle en ${e(pob)}: uso el centro de la ciudad. Revisa los km.`:"")}`;
     return {dir,pob,km,h,info};
   }catch(err){return {error:"No he podido calcular la ruta (sin conexión): escribe los km a mano."}}
 }
@@ -323,9 +490,10 @@ const REGLAS=[
   {re:/manguito|manguera/i,              sust:"manguitos"},
   {re:/aceite|MLQ00(01|38)/i,            cambio:"aceite", op:0},
   {re:/resistencia|EME00/i,              sust:"resistencia de caldeo"},
-  {re:/correa/i,                         sust:"correas"},
+  {re:/correa/i,                         sust:"correa"},
+  {re:/carril\s*din/i,                   otra:"Se monta carril DIN."},
   {re:/cargador/i,                       sust:"cargador de baterías"},
-  {re:/bater[ií]a|odyssey|EBC0/i,        sust:"baterías"},
+  {re:/bater[ií]a|odyssey|EBC0/i,        sust:"batería"},
 ];
 function accion(desc,ref){const t=(desc+" "+ref);for(const r of REGLAS) if(r.re.test(t)) return r;return {sust:desc.toLowerCase()||ref}}
 const lista=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a.at(-1);
@@ -360,11 +528,11 @@ function genTexto(){
   const ms=materiales(), tipo=$("tipoTrabajo").value;
   const hechos=ms.filter(m=>m.hecho), nohechos=ms.filter(m=>!m.hecho);
   ms.forEach(m=>m.tr.classList.toggle("nohecho",!m.hecho));
-  const cambio=[],sust=[],otras=[],filtros=new Set();let opAceite=false,opAnti=false;
+  const cambio=[],sust=[],otras=[],filtros=new Set(),cuantos={};let opAceite=false,opAnti=false;
   for(const m of hechos){const a=accion(m.desc,m.ref);
     if(a.skip) continue; // mano de obra, dietas, gestión: van en materiales pero no son una acción del texto
     if(a.cambio&&!cambio.includes(a.cambio))cambio.push(a.cambio);
-    if(a.sust&&!sust.includes(a.sust))sust.push(a.sust);
+    if(a.sust){if(!sust.includes(a.sust))sust.push(a.sust); cuantos[a.sust]=(cuantos[a.sust]||0)+(parseFloat(String(m.cant).replace(",","."))||1)}
     if(a.otra&&!otras.includes(a.otra))otras.push(a.otra);
     if(a.f)filtros.add(a.f); if(a.op===0)opAceite=true; if(a.op===1)opAnti=true;}
   // casillas marcadas A MANO (aunque no vengan en los materiales) → también van al texto
@@ -379,7 +547,7 @@ function genTexto(){
   // 1) lo hecho según materiales / tipo
   let p=[];
   const mot=$("motivo").value.trim();
-  if(tipo==="ave") p.push(`Se acude por ${mot||"[avería]"}.`);
+  if(tipo==="ave") p.push(`Se acude por ${mot?mot.charAt(0).toLowerCase()+mot.slice(1).replace(/\.$/,""):"[avería]"}.`);
   if(tipo==="rev") p.push("Se realiza revisión mensual del grupo electrógeno.");
   if(tipo==="pem") p.push("Se realiza puesta en marcha del grupo.");
   if(tipo==="corr") p.push("Se acude a realizar acciones correctivas.");
@@ -387,7 +555,10 @@ function genTexto(){
     if(!cambio.length&&!sust.length&&!otras.length) p.push("Se realiza mantenimiento sin cambios.");
     else p.push(cambio.length?`Se realiza mantenimiento con cambio de ${lista(cambio)}.`:"Se realiza mantenimiento.");
   } else if(cambio.length) p.push(`Se realiza cambio de ${lista(cambio)}.`);
-  if(sust.length) p.push(`${sust.length>1||/s$/.test(sust[0])?"Se sustituyen":"Se sustituye"} ${lista(sust)}.`);
+  // 2 o más unidades (o principal + secundario) → plural: «filtros de combustible», «resistencias de caldeo»
+  const plural=s=>(cuantos[s]||1)>1?s.replace(/^filtro /,"filtros ").replace(/^prefiltro /,"prefiltros ").replace(/^resistencia /,"resistencias ").replace(/^cargador /,"cargadores ").replace(/^batería$/,"baterías").replace(/^correa$/,"correas"):s;
+  const sustT=sust.map(plural);
+  if(sust.length) p.push(`${sust.length>1||/s$/.test(sustT[0].split(" ")[0])?"Se sustituyen":"Se sustituye"} ${lista(sustT)}.`);
   p.push(...otras);
   // 3) extra (es trabajo hecho: va antes de las pruebas)
   const ex=$("extra").value.trim(); if(ex) p.push(ex.endsWith(".")?cap(ex):cap(ex)+".");
@@ -404,7 +575,7 @@ function genTexto(){
   if(c==="op") p.push("Grupo operativo.");
   if(c==="inop") p.push(`Grupo inoperativo${pend&&!nohechos.length?": "+pend:""}.`);
   if(c==="sig") p.push(`Queda pendiente de finalizar ${tipo==="ave"?"la reparación":tipo==="mto"||tipo==="rev"?"el mantenimiento":"los trabajos"}${pend&&!nohechos.length?" ("+pend+")":""}.`);
-  if(c==="pend") p.push(`Avería no resuelta. Queda pendiente ${pend&&!nohechos.length?pend:"[qué falta]"}.`);
+  if(c==="pend") p.push(`Avería no resuelta. Queda pendiente: ${pend&&!nohechos.length?pend:"[qué falta]"}.`);
   $("obs").value=p.join(" ");
   // próxima visita automática
   const prox=[];if(nohechos.length)prox.push(`Sustituir ${lista(nohechos.map(m=>accion(m.desc,m.ref).sust||accion(m.desc,m.ref).cambio))}.`);
@@ -432,10 +603,11 @@ const isoHoy=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOf
 /* ===== NUMERACIÓN AAK =====
    El parte nuevo coge (último ENVIADO + 1). Al confirmar el envío, ese número pasa a ser el último.
    Se puede cambiar a mano («cambiar») y quitar partes de la lista si hubo un error. */
-const AAK_INICIAL=321; // último parte visto el 27/11/2026
+const AAK_INICIAL=0; // cada técnico dice su último nº la primera vez (Ayoub: AAK321 el 27/11/2026)
 const ultimoAAK=()=>LS.get("ultimoAAK",AAK_INICIAL);
-const fmtAAK=n=>"AAK"+String(n).padStart(3,"0");
-const numDe=s=>{const m=String(s||"").match(/AAK\s*0*(\d+)/i);return m?+m[1]:null};
+const SIG=()=>LS.get("siglas","")||""; // siglas del técnico (Ayoub = AAK)
+const fmtAAK=n=>SIG()+String(n).padStart(3,"0");
+const numDe=s=>{const m=String(s||"").match(/^\s*[A-Za-zÑñ]{0,6}[\s\-_.\/]*0*(\d+)\s*$/);return m?+m[1]:null};
 function pintarNumeracion(){
   const u=ultimoAAK(), auto=$("nparte").dataset.auto;
   $("numInfo").innerHTML=`Numeración: último enviado <b>${fmtAAK(u)}</b> → siguiente <b>${fmtAAK(u+1)}</b>`+
@@ -443,9 +615,9 @@ function pintarNumeracion(){
     ` · <a href="#" onclick="cambiarNumeracion();return false">cambiar</a> · <a href="#" onclick="marcarEnviado(true);return false">marcar este parte como enviado</a>`;
 }
 function cambiarNumeracion(){
-  const v=prompt("¿Cuál es el ÚLTIMO parte que se ha enviado? (p. ej. AAK321)\nEl siguiente parte nuevo cogerá el número de después.",fmtAAK(ultimoAAK()));
+  const v=prompt(`¿Cuál es el ÚLTIMO parte que se ha enviado? (p. ej. ${fmtAAK(321)})\nEl siguiente parte nuevo cogerá el número de después.`,fmtAAK(ultimoAAK()));
   if(v===null) return;
-  const m=v.match(/(\d+)/); if(!m){alert("No entiendo el número. Escríbelo así: AAK321");return}
+  const m=v.match(/(\d+)/); if(!m){alert(`No entiendo el número. Escríbelo así: ${fmtAAK(321)}`);return}
   LS.set("ultimoAAK",+m[1]);
   if($("nparte").dataset.auto||!$("nparte").value){$("nparte").value=fmtAAK(+m[1]+1);$("nparte").dataset.auto=1}
   pintarNumeracion();sync();
@@ -458,7 +630,7 @@ function ponerNumero(FICHA){
 }
 function marcarEnviado(preguntar){
   const n=numDe($("nparte").value);
-  if(n===null){alert("El nº de parte tiene que ser AAK + número (p. ej. AAK322). Corrígelo y vuelve a marcarlo.");return false}
+  if(n===null){alert(`El nº de parte tiene que ser tus siglas + número (p. ej. ${fmtAAK(322)}). Corrígelo y vuelve a marcarlo.`);return false}
   const hist=LS.get("historialAAK",[]);
   if(preguntar&&!confirm(`¿Marcar el parte ${fmtAAK(n)} como ENVIADO?\nEl siguiente parte nuevo será ${fmtAAK(Math.max(n,ultimoAAK())+1)}.`)) return false;
   const k=$("selFicha").value, f=FICHAS[k];
@@ -495,7 +667,8 @@ Object.assign(FICHAS,LS.get("fichasPDF",{}));
 Object.entries(LS.get("fichasHechas",{})).forEach(([k,aak])=>{if(FICHAS[k]){FICHAS[k].hecho=true;FICHAS[k].aak=aak}});
 function pintarSelector(sel){
   const cur=sel||$("selFicha").value;
-  $("selFicha").innerHTML=Object.entries(FICHAS).sort((a,b)=>a[1].blank?-1:b[1].blank?1:(!!a[1].hecho-!!b[1].hecho)||a[1].dia.localeCompare(b[1].dia))
+  // solo parte en blanco + fichas PENDIENTES (las hechas están en Finalizados); la que estás editando se queda aunque esté hecha
+  $("selFicha").innerHTML=Object.entries(FICHAS).filter(([k,f])=>f.blank||!f.hecho||k===cur).sort((a,b)=>a[1].blank?-1:b[1].blank?1:(!!a[1].hecho-!!b[1].hecho)||a[1].dia.localeCompare(b[1].dia))
     .map(([k,f])=>`<option value="${k}">${f.blank?"":(f.hecho?"✔ "+escH(f.aak)+" · ":"📅 ")+diaTxt(f.dia)+" · "}${escH(f.nombre)}</option>`).join("");
   if(FICHAS[cur]) $("selFicha").value=cur;
 }
@@ -662,7 +835,7 @@ function revisar(){
   if(!["t_mto","t_pem","t_ave","t_ins","t_rep","t_ref"].some(k=>$(k).checked))a.push("Tipo de servicio sin marcar.");
   const y=v("fecha").slice(0,4);if(y!==String(new Date().getFullYear()))a.push(`El año es ${y||"(vacío)"}: compruébalo.`);
   [["kva","kVA"],["grupo","grupo"],["dir","dirección"],["pob","población"]].forEach(([k,n])=>{if(!v(k))a.push(`Falta ${n}.`)});
-  if(!/^AAK\d{3}$/i.test(v("nparte")))a.push("Nº de parte con formato raro (AAK + 3 cifras).");
+  if(!new RegExp("^"+SIG()+"\\d{3,}$","i").test(v("nparte")))a.push(`Nº de parte con formato raro (${SIG()||"siglas"} + 3 cifras).`);
   const nn=numDe(v("nparte")), dup=LS.get("historialAAK",[]).find(h=>h.n===nn&&h.nint!==v("nint"));
   if(dup)a.push(`El ${fmtAAK(nn)} ya se envió (${dup.grupo}, ${dup.fecha.split("-").reverse().join("/")}): ¿número repetido?`);
   const ms=materiales();
@@ -680,6 +853,7 @@ function revisar(){
   const h=v("horas"),ar=v("arr");if(h&&ar&&!/[.,]/.test(h)&&/[.,]/.test(ar))a.push("¿Horas y arranques cambiados de casilla?");
   if(!v("km")||!v("hviaje"))a.push("Falta km u horas de viaje (pulsa «Recalcular distancia»).");
   if(/gasolina/i.test(v("obs")))a.push("Pone «gasolina»: será gasoil.");
+  if(/\[[^\]]+\]/.test(v("obs")))a.push("El texto tiene huecos sin rellenar ("+v("obs").match(/\[[^\]]+\]/g).join(", ")+"): escribe el motivo o lo que falta.");
   const info=[];if(!$("sigC").dataset.f)info.push("Sin firma del cliente: se puede terminar igual (queda en blanco).");
   $("avisos").innerHTML=(a.length?a.map(t=>`<li>${t}</li>`).join("")+'<li class="ok">Son solo avisos: puedes generar el PDF y enviar igualmente.</li>':'<li class="ok">Todo correcto ✔</li>')+info.map(t=>`<li class="ok">${t}</li>`).join("");
   $("avisos").scrollIntoView({behavior:"smooth"});return a.length===0;
@@ -793,7 +967,7 @@ async function enviar(){
   guardarBorrador();
   const np=$("nparte").value.trim(), f=$("fecha").value.split("-").reverse().join("/");
   const asunto=`Parte ${np} · ${$("grupo").value} · ${f}`;
-  const cuerpo=`Buenos días:\n\nAdjunto el parte de trabajo ${np} del ${f} del grupo ${$("grupo").value} (${$("dir").value}, ${$("pob").value}).\n\n${$("obs").value}\n\nUn saludo,\nTécnico SAT · Genesal Energy`;
+  const cuerpo=`Buenos días:\n\nAdjunto el parte de trabajo ${np} del ${f} del grupo ${$("grupo").value} (${$("dir").value}, ${$("pob").value}).\n\n${$("obs").value}\n\nUn saludo,\n${LS.get("tecnico","")||"Técnico SAT"} · SAT Genesal Energy`;
   envio={cli,ofi,asunto,cuerpo,n:numDe(np)};
   $("envN").textContent=np; $("envEstado").textContent="Creando el PDF…"; $("envBotones").hidden=true; $("envio").classList.add("on");
   try{
@@ -831,7 +1005,7 @@ function abrirCorreo(){
 function confirmarEnvio(){
   // numeración: el nº solo avanza cuando confirmas que el parte ha salido
   const n=envio&&envio.n;
-  if(n==null){alert("El nº de parte no es AAK + número: corrígelo para que cuente en la numeración.");return}
+  if(n==null){alert("El nº de parte no es tus siglas + número: corrígelo para que cuente en la numeración.");return}
   if(confirm(`¿Has ENVIADO ya el parte ${fmtAAK(n)}?\n\nAceptar = sí: queda registrado y el siguiente será ${fmtAAK(Math.max(n,ultimoAAK())+1)}.\nCancelar = todavía no.`)){marcarEnviado(false);cerrarEnvio()}
 }
 function cerrarEnvio(){$("envio").classList.remove("on")}
@@ -869,6 +1043,768 @@ red();
 // PC con servir.ps1: busca fichas en entrantes/ y Descargas al abrir y cada minuto
 let hayServidor=false;
 buscarFichas(false); setInterval(()=>{if(hayServidor)buscarFichas(false)},60000);
+</script>
+<script>
+/* ================= v0.7 · INICIO + CALENDARIO =================
+   - Los días salen de dias.json (lo rellena Claude leyendo el chat de Sandra).
+   - Si Ayoub cambia el día de una ficha en el calendario, manda lo suyo (diaManual).
+   - Todo se guarda en este navegador, igual que las fichas. */
+let SANDRA={trabajos:[],notasDia:{}}, calMes=null, calSel=null;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+function vista(v){
+  ["inicio","cal","mat","fin","parte"].forEach(x=>{document.body.classList.toggle("v-"+x,x===v);$("nv-"+x).classList.toggle("on",x===v)});
+  if(v==="cal")pintarCal(); if(v==="inicio")pintarInicio(); if(v==="mat")pintarMaterial(); if(v==="fin"&&window.pintarFinalizados)pintarFinalizados();
+  try{sessionStorage.setItem("vista",v)}catch(e){} scrollTo(0,0);
+}
+async function cargarDias(){
+  try{const r=await fetch("dias.json",{cache:"no-store"}); if(r.ok) SANDRA=await r.json();}catch(e){}
+  aplicarDias();
+}
+function aplicarDias(){
+  let cambio=false;
+  for(const [k,f] of Object.entries(FICHAS)){ if(f.blank||f.diaManual) continue;
+    const txt=((f.fichaPdf||"")+" "+(f.nint||"")+" "+(f.grupo||"")).toUpperCase();
+    const t=(SANDRA.trabajos||[]).find(t=>t.busca.some(b=>txt.includes(b.toUpperCase())));
+    if(t&&(f.dia!==t.dia||f.diaFin!==t.diaFin||f.notaDia!==t.nota)){f.dia=t.dia;f.diaFin=t.diaFin||null;f.notaDia=t.nota||"";f.avisoDia=false;f.diaSandra=true;cambio=true}
+  }
+  if(cambio){guardarEstadoFichas();pintarSelector()}
+}
+const fichasLista=()=>Object.entries(FICHAS).filter(([k,f])=>!f.blank&&f.dia);
+const enDia=(f,d)=>f.dia===d||(f.diaFin&&f.dia<=d&&d<=f.diaFin);
+const sinDia=([k,f])=>!f.diaManual&&!f.diaSandra&&f.avisoDia;
+
+function pintarCal(){
+  const hoy=isoHoy();
+  if(!calMes){const d=new Date(hoy+"T12:00");calMes=new Date(d.getFullYear(),d.getMonth(),1)}
+  $("calTit").textContent=`${MESES[calMes.getMonth()]} ${calMes.getFullYear()}`;
+  const ini=new Date(calMes); ini.setDate(1-((ini.getDay()+6)%7)); // empieza en lunes
+  let h=["lun","mar","mié","jue","vie","sáb","dom"].map(d=>`<div class="dn">${d}</div>`).join("");
+  const lista=fichasLista().filter(x=>!sinDia(x));
+  const off=(calMes.getDay()+6)%7, nd=new Date(calMes.getFullYear(),calMes.getMonth()+1,0).getDate(), tot=Math.ceil((off+nd)/7)*7;
+  for(let i=0;i<tot;i++){const d=new Date(ini);d.setDate(ini.getDate()+i);const s=iso(d);
+    const tj=lista.filter(([k,f])=>enDia(f,s)), nota=(SANDRA.notasDia||{})[s];
+    h+=`<div class="dia${d.getMonth()!==calMes.getMonth()?" fuera":""}${s===hoy?" hoy":""}${d.getDay()%6===0?" finde":""}${s===calSel?" sel":""}" onclick="selDia('${s}')">
+      <div class="n">${d.getDate()}</div>${nota?`<div class="nota">${escH(nota)}</div>`:""}
+      ${tj.map(([k,f])=>`<span class="tj${f.hecho?" hecho":""}${f.diaFin?" multi":""}" title="${escH(f.nombre)}">${f.hecho?"✔ ":""}${escH(corto(f))}</span>`).join("")}</div>`;
+  }
+  $("calMes").innerHTML=h;
+  pintarDia(calSel||semanaRef());
+  const sd=fichasLista().filter(sinDia);
+  $("calSinDia").innerHTML=`<h3>📥 Fichas sin día ${sd.length?`(${sd.length})`:""}</h3>`+(sd.length?sd.map(itemFicha).join(""):
+    `<small>Todas las fichas tienen día. Las fichas nuevas que lleguen sin día de Sandra aparecen aquí para que elijas tú el día.</small>`);
+}
+// nombre corto del trabajo: quita «(MTO)», «(correctivos)»… pero conserva G1/G2 y (1)/(2)
+const corto=f=>(f.grupo||f.nombre||"").replace(/\s*\((MTO|correctivos|PEM|aver[ií]a|revisi[oó]n[^)]*|a mano[^)]*)\)\s*$/i,"").replace(/\s*\((G\d+)\)?$/i," $1").slice(0,30);
+function semanaRef(){const h=new Date(isoHoy()+"T12:00"),w=h.getDay();return w===0||w===6?iso(lunesRef()):isoHoy()} // fin de semana → la semana que viene
+function selDia(s){calSel=s;pintarCal();$("calDia").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function lunesDe(s){const d=new Date(s+"T12:00");d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function pintarDia(s){
+  // la semana (lunes a viernes) del día elegido, con todo lo de cada día
+  const l=lunesDe(s); let h=`<h3>🗓️ Semana del ${l.getDate()} de ${MESES[l.getMonth()]}</h3>`;
+  for(let i=0;i<5;i++){const d=new Date(l);d.setDate(l.getDate()+i);const ds=iso(d);
+    const tj=fichasLista().filter(x=>!sinDia(x)&&enDia(x[1],ds)), nota=(SANDRA.notasDia||{})[ds];
+    h+=`<div class="it" style="display:block${ds===s?";background:#f4f7ff":""}"><b>${["lunes","martes","miércoles","jueves","viernes"][i]} ${d.getDate()}/${d.getMonth()+1}</b>${ds===isoHoy()?" · <b style='color:var(--acc)'>HOY</b>":""}
+      ${nota?`<div><small>📌 ${escH(nota)}</small></div>`:""}${tj.length?tj.map(itemFicha).join(""):(nota?"":"<div><small>Sin trabajos</small></div>")}</div>`;}
+  $("calDia").innerHTML=h;
+}
+function itemFicha([k,f]){
+  return `<div class="it"><div class="t"><b>${f.hecho?"✔ ":""}${escH(f.nombre)}</b><br>
+    <small>${escH(f.cliente||"")}${f.centro?" · "+escH(f.centro):""}${f.dir?" · "+escH(f.dir):""}${f.pob?" · "+escH(f.pob):""}</small>
+    ${f.notaDia?`<br><small>💬 ${escH(f.notaDia)}</small>`:""}${f.hecho?`<br><small>Enviado como ${escH(f.aak)}</small>`:""}</div>
+    <label style="flex-direction:row;align-items:center;gap:4px">Día <input type="date" value="${f.dia}" onchange="cambiarDia('${k}',this.value)"></label>
+    <button onclick="verFicha('${k}')">📄 Ver ficha</button>
+    <button class="pri" onclick="abrirParte('${k}')">📝 Hacer parte</button></div>`;
+}
+function cambiarDia(k,v){const f=FICHAS[k];if(!f||!v)return;f.dia=v;f.diaFin=null;f.diaManual=true;f.avisoDia=false;guardarEstadoFichas();pintarSelector();calSel=v;pintarCal()}
+function abrirParte(k){$("selFicha").value=k;cargarFicha();vista("parte")}
+async function verFicha(k){
+  const f=FICHAS[k], n=f&&f.fichaPdf; if(!n){alert("Esta ficha no tiene PDF guardado.");return}
+  const w=window.open("","_blank");
+  for(const o of ["e","d"]){try{const r=await fetch("api/pdf?f="+encodeURIComponent(o+"/"+n),{method:"GET"});
+    if(r.ok){const b=await r.blob();const u=URL.createObjectURL(b);if(w)w.location=u;else location=u;return}}catch(e){}}
+  if(w)w.close(); alert("No encuentro el PDF «"+n+"» en entrantes/ ni en Descargas. Ábrelo con «📎 Ficha PDF».");
+}
+function moverMes(n){calMes=new Date(calMes.getFullYear(),calMes.getMonth()+n,1);pintarCal()}
+function pintarInicio(){
+  const hoy=isoHoy(), l=lunesDe(hoy), prox=[];
+  for(let i=0;i<14&&prox.length<6;i++){const d=new Date(hoy+"T12:00");d.setDate(d.getDate()+i);const s=iso(d);
+    fichasLista().filter(x=>!sinDia(x)&&enDia(x[1],s)&&!x[1].hecho).forEach(x=>{if(!prox.find(p=>p[0]===x[0]))prox.push([x[0],x[1],s])})}
+  const sd=fichasLista().filter(sinDia).length;
+  // solo la lista: día · grupo · dónde (la ficha se ve en Calendario y el parte en Parte)
+  const donde=f=>[f.centro||f.cliente,f.dir&&f.dir!==f.centro?f.dir:"",f.pob].filter(Boolean).map(escH).join(" · ");
+  $("inicioHoy").innerHTML=`<h3>Próximos trabajos</h3>`+(prox.length?prox.map(([k,f,s])=>`<div class="it" style="display:block"><b>📅 ${diaTxt(s)}${f.diaFin&&f.diaFin!==s?" → "+diaTxt(f.diaFin):""}</b> · <b>${escH(corto(f))}</b><br><small>📍 ${donde(f)||"(sin dirección)"}</small></div>`).join(""):"<small>No hay trabajos pendientes en los próximos días.</small>")+
+    (sd?`<div class="it"><small>⚠️ Hay ${sd} ficha(s) sin día: elígelo en el <a href="#" onclick="vista('cal');return false">calendario</a>.</small></div>`:"");
+}
+/* ===== 📦 MATERIAL NAVE: suma los materiales de todas las fichas de la semana (lun-vie) =====
+   - Mano de obra, dietas y gestión no se cargan en la nave: salen aparte.
+   - Lo que vas cogiendo se marca y se guarda (por semana). Puedes añadir cosas a mano. */
+let matLunes=null;
+function lunesRef(){const h=new Date(isoHoy()+"T12:00"),w=h.getDay();if(w===0||w===6)h.setDate(h.getDate()+(w===0?1:2));return lunesDe(iso(h))}
+function moverSemana(n){matLunes=new Date(matLunes);matLunes.setDate(matLunes.getDate()+n);pintarMaterial()}
+const num=s=>parseFloat(String(s||"").replace(",","."))||0;
+const fmtN=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace(".",",");
+function semanaKey(){return iso(matLunes)}
+function pintarMaterial(){
+  if(!matLunes)matLunes=lunesRef();
+  const l=matLunes, v=new Date(l); v.setDate(l.getDate()+4); const ini=iso(l), fin=iso(v);
+  $("matTit").textContent=`Semana del ${l.getDate()}/${l.getMonth()+1} al ${v.getDate()}/${v.getMonth()+1}`;
+  // fichas cuyo trabajo cae (aunque sea un día) dentro de lun-vie
+  const fs=fichasLista().filter(([k,f])=>!sinDia([k,f])&&f.dia<=fin&&(f.diaFin||f.dia)>=ini).sort((a,b)=>a[1].dia.localeCompare(b[1].dia));
+  const tot={}, noNave={};
+  for(const [k,f] of fs) for(const m of (f.materiales||[])){
+    const [cant,ref,desc]=m, a=accion(desc||"",ref||"");
+    const key=(ref||desc||"").toUpperCase().trim(); if(!key) continue;
+    const dest=a.skip?noNave:tot;
+    if(!dest[key])dest[key]={ref:ref||"",desc:desc||"",cant:0,para:[],litros:/^MLQ/i.test(ref||"")||/\(L\)|litro/i.test(desc||"")};
+    dest[key].cant+=num(cant); const g=corto(f); if(!dest[key].para.includes(g))dest[key].para.push(g);
+  }
+  const cog=LS.get("matCogido_"+semanaKey(),{}), extra=LS.get("matExtra_"+semanaKey(),[]);
+  const filas=Object.entries(tot).sort((a,b)=>(b[1].litros-a[1].litros)||a[0].localeCompare(b[0]));
+  const fila=(key,x,i)=>`<tr class="${cog[key]?"cogido":""}"><td><input type="checkbox" ${cog[key]?"checked":""} onchange="marcarMat('${key.replace(/'/g,"\\'")}',this.checked)"></td>
+    <td><b>${fmtN(x.cant)}${x.litros?" L":""}</b></td><td>${escH(x.desc)}<br><small>${escH(x.ref)} · ${escH(x.para.join(", "))}</small></td></tr>`;
+  // arriba lo PENDIENTE; al marcarlo baja a «Ya cargado». Con todo marcado: «Material cargado completamente».
+  const filaExtra=(x,i)=>{const key="EXTRA_"+i;return `<tr class="${cog[key]?"cogido":""}"><td><input type="checkbox" ${cog[key]?"checked":""} onchange="marcarMat('${key}',this.checked)"></td>
+    <td style="width:80px"><input value="${escH(x.cant)}" onchange="editExtra(${i},'cant',this.value)"></td>
+    <td><div style="display:flex;gap:6px"><input value="${escH(x.desc)}" placeholder="p. ej. trapos, garrafa vacía…" onchange="editExtra(${i},'desc',this.value)"><button onclick="quitarExtra(${i})">✕</button></div><small>añadido a mano</small></td></tr>`};
+  const pend=filas.filter(([k])=>!cog[k]).map(([k,x])=>fila(k,x)).join("")+extra.map((x,i)=>cog["EXTRA_"+i]?"":filaExtra(x,i)).join("");
+  const hechas=filas.filter(([k])=>cog[k]).map(([k,x])=>fila(k,x)).join("")+extra.map((x,i)=>cog["EXTRA_"+i]?filaExtra(x,i):"").join("");
+  const nTot=filas.length+extra.length, nCog=[...filas.map(f=>f[0]),...extra.map((x,i)=>"EXTRA_"+i)].filter(k=>cog[k]).length;
+  $("matPendTit").textContent=`⏳ Material pendiente de cargar (${nTot-nCog})`;
+  $("matTabla").innerHTML=pend||(nTot?`<tr><td><b style="color:var(--ok)">Nada pendiente.</b></td></tr>`:`<tr><td><small>No hay fichas con material para esta semana.</small></td></tr>`);
+  $("matCogTit").textContent=`✔ Ya cargado (${nCog})`; $("matCogTabla").innerHTML=hechas; $("matCogBox").hidden=!nCog;
+  $("matResumen").innerHTML=nTot&&nCog===nTot?`<h3 style="color:var(--ok);font-size:18px;margin:4px 0">✅ Material cargado completamente</h3><small>${nTot} de ${nTot} cogidos.</small>`:
+    nTot?`<b>${nCog} de ${nTot} cogidos</b> · faltan <b>${nTot-nCog}</b>`:`<small>Sin material para esta semana.</small>`;
+  const nn=Object.values(noNave);
+  $("matNo").innerHTML=nn.length?`<h3>No se carga (va en el parte)</h3>`+nn.map(x=>`<div class="it"><small>${fmtN(x.cant)} · ${escH(x.ref)} ${escH(x.desc)} — ${escH(x.para.join(", "))}</small></div>`).join(""):"";
+}
+function marcarMat(key,on){const c=LS.get("matCogido_"+semanaKey(),{});if(on)c[key]=true;else delete c[key];LS.set("matCogido_"+semanaKey(),c);pintarMaterial()}
+function limpiarMarcas(){if(confirm("¿Desmarcar todo el material de esta semana?")){LS.set("matCogido_"+semanaKey(),{});pintarMaterial()}}
+function addExtraMat(){const e=LS.get("matExtra_"+semanaKey(),[]);e.push({cant:"1",desc:""});LS.set("matExtra_"+semanaKey(),e);pintarMaterial()}
+function editExtra(i,c,v){const e=LS.get("matExtra_"+semanaKey(),[]);if(e[i]){e[i][c]=v;LS.set("matExtra_"+semanaKey(),e)}}
+function quitarExtra(i){const e=LS.get("matExtra_"+semanaKey(),[]);e.splice(i,1);LS.set("matExtra_"+semanaKey(),e);const c=LS.get("matCogido_"+semanaKey(),{});delete c["EXTRA_"+i];LS.set("matCogido_"+semanaKey(),c);pintarMaterial()}
+
+// al terminar cada búsqueda de fichas, aplica los días de Sandra y repinta
+const _pintarSelector=pintarSelector;
+pintarSelector=function(s){_pintarSelector(s);if(document.body.classList.contains("v-cal"))pintarCal();if(document.body.classList.contains("v-mat"))pintarMaterial();if(document.body.classList.contains("v-inicio"))pintarInicio()};
+const _buscar=buscarFichas;
+buscarFichas=async function(m){const r=await _buscar(m);aplicarDias();pintarSelector();return r};
+let v0="inicio";try{v0=sessionStorage.getItem("vista")||"inicio"}catch(e){}
+cargarDias().then(()=>vista(v0)); vista(v0);
+[4000,12000,25000].forEach(t=>setTimeout(()=>{aplicarDias();pintarSelector()},t)); // la primera lectura de fichas tarda unos segundos
+setInterval(cargarDias,5*60000);
+</script>
+<script>
+/* ================= v0.9 · MEMORIA EN EL MÓVIL =================
+   Todo se guarda solo en el propio móvil:
+   - fichas, calendario, material, borradores, numeración → localStorage (ya existía)
+   - PARTES FINALIZADOS con su PDF → IndexedDB (aguanta muchos PDF)
+   - navigator.storage.persist() pide al móvil que no borre estos datos aunque falte espacio
+   - Copia de seguridad: un archivo .json con todo (también los PDF) para guardarlo en Drive y recuperarlo. */
+const BD={db:null,
+  abrir(){return this.db?Promise.resolve(this.db):new Promise((ok,ko)=>{const r=indexedDB.open("parteGenesal",1);
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("partes"))d.createObjectStore("partes",{keyPath:"id"})};
+    r.onsuccess=()=>{this.db=r.result;ok(r.result)};r.onerror=()=>ko(r.error)})},
+  async op(modo,fn){const d=await this.abrir();return new Promise((ok,ko)=>{const t=d.transaction("partes",modo),s=t.objectStore("partes");const q=fn(s);t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>ko(t.error)})},
+  todos(){return this.op("readonly",s=>s.getAll())}, uno(id){return this.op("readonly",s=>s.get(id))},
+  poner(o){return this.op("readwrite",s=>s.put(o))}, quitar(id){return this.op("readwrite",s=>s.delete(id))}};
+
+function avisoGuardado(t){let e=$("toastG");if(!e){e=document.createElement("div");e.id="toastG";e.className="guardado";document.body.appendChild(e)}
+  e.textContent=t||"💾 Guardado";e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1400)}
+// el borrador del parte ya se guarda solo al escribir: ahora además se ve
+const _guardarBorrador=guardarBorrador;
+guardarBorrador=function(){_guardarBorrador();if(!cargando&&$("selFicha").value)avisoGuardado()};
+
+/* ===== PARTES FINALIZADOS: copia del PDF cada vez que se hace «Ver PDF» o «Enviar» ===== */
+const idParte=()=>`${$("selFicha").value||"blank"}|${($("nparte").value||"sin-numero").trim().toUpperCase()}`;
+async function guardarParteFinal(blob,estado){
+  const id=idParte(), prev=await BD.uno(id).catch(()=>null);
+  await BD.poner({id,aak:$("nparte").value.trim(),fecha:$("fecha").value,grupo:$("grupo").value,cliente:$("cliente").value,
+    dir:$("dir").value,pob:$("pob").value,nint:$("nint").value,ficha:$("selFicha").value,obs:$("obs").value,
+    estado:estado||(prev&&prev.estado)||"generado",creado:(prev&&prev.creado)||new Date().toISOString(),actualizado:new Date().toISOString(),
+    pdf:blob,nombre:`Parte_${$("nparte").value.trim()||"sin-numero"}_${($("grupo").value||"grupo").replace(/[^\w\-]+/g,"_")}.pdf`,datos:datosParte()});
+  avisoGuardado("✔ Guardado en Partes finalizados");
+}
+const _generarPDF=generarPDF;
+generarPDF=async function(){const b=await _generarPDF();try{await guardarParteFinal(b)}catch(e){console.warn("no se guardó la copia",e)}return b};
+// «Ver PDF»: ahora hace el PDF de verdad (y se guarda la copia); si falla, la vista de antes
+const _verPDFhtml=verPDF;
+verPDF=async function(){
+  const w=window.open("","_blank"); if(w)w.document.write("<p style='font:16px system-ui;padding:20px'>Creando el PDF…</p>");
+  try{const b=await generarPDF();const u=URL.createObjectURL(b);if(w)w.location=u;else location=u;}
+  catch(e){if(w)w.close();_verPDFhtml();}
+};
+// al marcar como enviado, la copia pasa a «enviado»
+const _marcarEnviado=marcarEnviado;
+marcarEnviado=function(p){const ok=_marcarEnviado(p);if(ok)BD.uno(idParte()).then(o=>{if(o){o.estado="enviado";o.enviado=new Date().toISOString();return BD.poner(o)}}).then(()=>{if(document.body.classList.contains("v-fin"))pintarFinalizados()});return ok};
+
+async function pintarFinalizados(){
+  let ps=[];try{ps=await BD.todos()}catch(e){$("finLista").innerHTML=`<div class="lista">No puedo abrir la memoria del móvil (${escH(e.message)}).</div>`;return}
+  const q=($("finBuscar").value||"").toLowerCase();
+  ps=ps.filter(p=>!q||[p.aak,p.grupo,p.cliente,p.pob,p.dir,p.obs].join(" ").toLowerCase().includes(q)).sort((a,b)=>(b.fecha||"").localeCompare(a.fecha||"")||(b.actualizado||"").localeCompare(a.actualizado||""));
+  if(!ps.length){$("finLista").innerHTML=`<div class="lista"><small>${q?"Nada con esa búsqueda.":"Todavía no hay partes finalizados. Se guardan aquí solos al pulsar «📄 Ver PDF» o «✉ Enviar» en un parte."}</small></div>`;pintarEstadoGuardado();return}
+  const porMes={};ps.forEach(p=>{const m=(p.fecha||"").slice(0,7)||"sin fecha";(porMes[m]=porMes[m]||[]).push(p)});
+  $("finLista").innerHTML=Object.entries(porMes).map(([m,l])=>{const [y,mm]=m.split("-");
+    return `<div class="lista"><h3>${mm?MESES[+mm-1]+" "+y:m} (${l.length})</h3>`+l.map(p=>`<div class="it"><div class="t"><b>${escH(p.aak||"sin nº")}</b> · ${escH((p.fecha||"").split("-").reverse().join("/"))} · ${escH(p.grupo)}
+      <span class="est ${p.estado==="enviado"?"env":"gen"}">${p.estado==="enviado"?"✔ enviado":"sin enviar"}</span><br>
+      <small>${escH(p.cliente)}${p.pob?" · "+escH(p.pob):""} · ${p.pdf?Math.round(p.pdf.size/1024)+" KB":""}</small></div>
+      <button onclick="abrirPDFfinal('${escH(p.id)}')">📄 Ver</button>
+      <button onclick="compartirFinal('${escH(p.id)}')">📤 Enviar</button>
+      <button onclick="reabrirParte('${escH(p.id)}')">✎ Editar</button>
+      <button onclick="borrarFinal('${escH(p.id)}')" title="Borrar">🗑</button></div>`).join("")+`</div>`}).join("");
+  pintarEstadoGuardado();
+}
+async function abrirPDFfinal(id){const p=await BD.uno(id);if(!p||!p.pdf)return alert("No encuentro el PDF.");const u=URL.createObjectURL(p.pdf);window.open(u,"_blank")||(location=u)}
+async function compartirFinal(id){const p=await BD.uno(id);if(!p||!p.pdf)return;
+  const f=new File([p.pdf],p.nombre,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:p.nombre})}catch(e){}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(p.pdf);a.download=p.nombre;document.body.appendChild(a);a.click();a.remove()}}
+async function borrarFinal(id){const p=await BD.uno(id);if(!p)return;
+  if(!confirm(`¿Borrar el parte finalizado ${p.aak||""} (${p.grupo}) de la memoria del móvil?\nNo se puede deshacer (salvo que tengas una copia de seguridad).`))return;
+  await BD.quitar(id);pintarFinalizados()}
+async function reabrirParte(id){const p=await BD.uno(id);if(!p)return;
+  let k=p.ficha; if(!FICHAS[k])k="blank";
+  try{localStorage.setItem("borrador_"+k,JSON.stringify(p.datos))}catch(e){}
+  pintarSelector(k);$("selFicha").value=k;cargarFicha();vista("parte")}
+
+/* ===== FICHAS A MANO (avería, trabajo que no ha mandado Sandra) ===== */
+const TIPO_CASILLA={ave:["t_ave"],mto:["t_mto","t_rep"],corr:["t_rep"],pem:["t_pem"],rev:["t_mto"]};
+function abrirNuevaFicha(dia){["grupo","kva","cliente","contacto","email","dir","pob","motivo","mat"].forEach(k=>$("nf_"+k).value="");
+  $("nf_dia").value=dia||isoHoy();$("nf_tipo").value="ave";$("nuevaFicha").classList.add("on");setTimeout(()=>$("nf_grupo").focus(),50)}
+function guardarFichaManual(){
+  const v=k=>$("nf_"+k).value.trim(), tipo=v("tipo");
+  const mats=v("mat").split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[·|;]\s*/);
+    return p.length>=3?[p[0],p[1],p.slice(2).join(" ")]:p.length===2?[p[0],"",p[1]]:(m=>m?[m[1],"",m[2]]:["1","",l])(l.match(/^(\d+[.,]?\d*)\s+(.*)$/))});
+  const k="man_"+Date.now();
+  FICHAS[k]={pdf:true,manual:true,dia:v("dia")||isoHoy(),diaManual:true,avisoDia:false,
+    grupo:v("grupo"),kva:v("kva"),cliente:v("cliente"),contacto:v("contacto"),email:v("email"),dir:v("dir"),pob:v("pob"),pers:"1",
+    tipo:TIPO_CASILLA[tipo]||[],trabajo:tipo,materiales:mats,nint:"",motor:"—",servicio:"Ficha añadida a mano",
+    recomendado:v("motivo")||"(añadida a mano)",notas:v("motivo"),notaDia:v("motivo"),
+    nombre:`${v("grupo")||v("cliente")||"Trabajo"} (${NOMBRE_TIPO[tipo]||tipo}, a mano)`};
+  guardarEstadoFichas();pintarSelector();$("nuevaFicha").classList.remove("on");avisoGuardado("✔ Ficha guardada");
+  if(document.body.classList.contains("v-cal")){calSel=FICHAS[k].dia;pintarCal()}
+  if(document.body.classList.contains("v-inicio"))pintarInicio();
+  if(confirm("Ficha guardada. ¿Abrir ya su parte?"))abrirParte(k);
+}
+
+/* ===== ⏱️ FICHAJES Y HORAS EXTRA (histórico guardado en el móvil, entra en la copia de seguridad) ===== */
+function pintarTrabajosHx(){
+  const d=$("hx_dia").value||isoHoy(), cur=$("hx_trab").value;
+  const del=fichasLista().filter(([k,f])=>enDia(f,d)), resto=fichasLista().filter(([k,f])=>!enDia(f,d)).sort((a,b)=>b[1].dia.localeCompare(a[1].dia)).slice(0,25);
+  const op=([k,f])=>`<option value="${k}">${escH(corto(f))} · ${diaTxt(f.dia)}</option>`;
+  $("hx_trab").innerHTML=(del.length?`<optgroup label="Ese día">${del.map(op).join("")}</optgroup>`:"")+
+    `<option value="">— Sin trabajo / general —</option><optgroup label="Otros trabajos">${resto.map(op).join("")}</optgroup>`;
+  if(cur&&[...$("hx_trab").options].some(o=>o.value===cur))$("hx_trab").value=cur;
+}
+function guardarHoraExtra(){
+  const h=num($("hx_h").value), ent=$("hx_ent").value, sal=$("hx_sal").value;
+  if(!h&&!(ent&&sal)){alert("Pon las horas (o la entrada y la salida).");return}
+  const k=$("hx_trab").value, f=FICHAS[k];
+  const l=LS.get("horasExtra",[]);
+  l.unshift({id:Date.now(),dia:$("hx_dia").value||isoHoy(),horas:h,tipo:$("hx_tipo").value,ent,sal,motivo:$("hx_mot").value.trim(),
+    ficha:k,trabajo:f?corto(f):"",cliente:f?(f.centro||f.cliente||""):"",guardado:new Date().toISOString()});
+  LS.set("horasExtra",l); ["hx_h","hx_ent","hx_sal","hx_mot"].forEach(i=>$(i).value=""); avisoGuardado("✔ Horas apuntadas"); pintarHorasExtra();
+}
+function borrarHoraExtra(id){const l=LS.get("horasExtra",[]),x=l.find(e=>e.id===id);if(!x)return;
+  if(!confirm(`¿Borrar ${fmtN(x.horas)} h del ${x.dia.split("-").reverse().join("/")}?`))return;LS.set("horasExtra",l.filter(e=>e.id!==id));pintarHorasExtra()}
+function pintarHorasExtra(){
+  if(!$("hx_dia").value)$("hx_dia").value=isoHoy(); pintarTrabajosHx();
+  const l=LS.get("horasExtra",[]).slice().sort((a,b)=>b.dia.localeCompare(a.dia)||b.id-a.id);
+  if(!l.length){$("hx_hist").innerHTML="<small>Todavía no hay nada apuntado.</small>";return}
+  const porMes={};l.forEach(e=>{(porMes[e.dia.slice(0,7)]=porMes[e.dia.slice(0,7)]||[]).push(e)});
+  $("hx_hist").innerHTML=Object.entries(porMes).map(([m,es])=>{const [y,mm]=m.split("-"),tot=es.reduce((s,e)=>s+(e.horas||0),0);
+    return `<div style="margin-top:6px"><b>${MESES[+mm-1]} ${y}</b> · total <b>${fmtN(tot)} h</b></div>`+es.map(e=>`<div class="it"><div class="t"><b>+${fmtN(e.horas||0)} h</b> · ${diaTxt(e.dia)} · ${escH(e.tipo)}${e.trabajo?" · "+escH(e.trabajo):""}
+      ${e.ent||e.sal?`<small> · ${escH(e.ent||"?")}–${escH(e.sal||"?")}</small>`:""}${e.motivo?`<br><small>${escH(e.motivo)}</small>`:""}</div>
+      <button onclick="borrarHoraExtra(${e.id})" title="Borrar">🗑</button></div>`).join("")}).join("");
+}
+const _pintarInicio=pintarInicio; pintarInicio=function(){_pintarInicio();pintarHorasExtra()};
+if(document.body.classList.contains("v-inicio"))pintarHorasExtra();
+
+// ficha a mano: lo escrito en «¿Para qué es?» pasa al motivo de la avería (solo la primera vez, sin borrador)
+const _cargarFicha=cargarFicha;
+cargarFicha=function(fr){const k=$("selFicha").value,F=FICHAS[k],nuevo=fr||!localStorage.getItem("borrador_"+k);_cargarFicha(fr);
+  if(F&&F.manual&&nuevo&&F.notas&&!$("motivo").value){$("motivo").value=F.notas.charAt(0).toLowerCase()+F.notas.slice(1);genTexto()}};
+
+/* ===== COPIA DE SEGURIDAD (todo en un archivo) ===== */
+const b64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(blob)});
+const deB64=s=>new Blob([Uint8Array.from(atob(s),c=>c.charCodeAt(0))],{type:"application/pdf"});
+async function exportarCopia(){
+  const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);ls[k]=localStorage.getItem(k)}
+  const partes=await Promise.all((await BD.todos()).map(async p=>({...p,pdf:p.pdf?await b64(p.pdf):null})));
+  const datos=JSON.stringify({app:"Parte Genesal",version:"0.9",fecha:new Date().toISOString(),localStorage:ls,partes});
+  const nombre=`copia-parte-genesal-${isoHoy()}.json`, file=new File([datos],nombre,{type:"application/json"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:nombre});LS.set("ultimaCopia",new Date().toISOString());pintarEstadoGuardado();return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=nombre;document.body.appendChild(a);a.click();a.remove();
+  LS.set("ultimaCopia",new Date().toISOString());pintarEstadoGuardado();
+}
+async function importarCopia(file){
+  if(!file)return;
+  let d;try{d=JSON.parse(await file.text())}catch(e){return alert("Ese archivo no es una copia de Parte Genesal.")}
+  if(d.app!=="Parte Genesal")return alert("Ese archivo no es una copia de Parte Genesal.");
+  if(!confirm(`¿Recuperar la copia del ${new Date(d.fecha).toLocaleString("es-ES")}?\n\nSe añaden sus partes finalizados (${(d.partes||[]).length}) y se REEMPLAZAN las fichas, calendario y borradores de este móvil por los de la copia.`))return;
+  Object.entries(d.localStorage||{}).forEach(([k,v])=>{try{localStorage.setItem(k,v)}catch(e){}});
+  for(const p of d.partes||[])await BD.poner({...p,pdf:p.pdf?deB64(p.pdf):null});
+  alert("Copia recuperada. La app se recarga.");location.reload();
+}
+async function pintarEstadoGuardado(){
+  const e=$("estadoGuardado");if(!e)return;
+  let pers="—",uso="";
+  try{if(navigator.storage&&navigator.storage.persisted){pers=await navigator.storage.persisted()?"✅ protegido (el móvil no lo borra solo)":"⚠️ el navegador podría borrarlo si falta espacio: instala la app para protegerlo"}}catch(x){}
+  try{if(navigator.storage&&navigator.storage.estimate){const s=await navigator.storage.estimate();uso=` · ocupa ${(s.usage/1048576).toFixed(1)} MB`}}catch(x){}
+  const n=(await BD.todos().catch(()=>[])).length, u=LS.get("ultimaCopia",null);
+  e.innerHTML=`<small>Todo se guarda solo en este móvil al momento. ${n} parte(s) finalizado(s)${uso}.<br>Memoria: ${pers}.<br>Última copia de seguridad: <b>${u?new Date(u).toLocaleString("es-ES"):"nunca"}</b>${!u||Date.now()-new Date(u)>7*864e5?" → <b style='color:var(--warn)'>haz una</b>":""}.</small>`;
+}
+/* ===== v0.11 · AÑADIR FICHA SIN WHATSAPP (para cualquier compañero) =====
+   📎 Añadir ficha PDF (o Compartir → Parte desde WhatsApp, Gmail, Drive, Descargas…) → la app lee el PDF en el móvil
+   → pregunta QUÉ DÍA es el trabajo (y hasta qué día, y una nota) → calendario, material y parte. Nada sale del móvil. */
+let colaDia=[];
+const _abrirPDFs=abrirPDFs;
+abrirPDFs=async function(files){
+  const antes=new Set(Object.keys(FICHAS));
+  await _abrirPDFs(files);
+  const nuevas=Object.keys(FICHAS).filter(k=>!antes.has(k));
+  if(nuevas.length){colaDia=nuevas;pedirDias()}
+  else $("lectura").innerHTML+=`<br><small>Si el PDF no es una ficha de Genesal o no se ha podido leer, añade el trabajo con «➕ Ficha a mano».</small>`;
+};
+function pedirDias(){
+  const hoy=isoHoy();
+  $("diaLista").innerHTML=colaDia.map(k=>{const f=FICHAS[k];const sug=f.avisoDia?hoy:f.dia;
+    return `<div class="it" style="display:block"><b>${escH(corto(f))}</b> <small>(${escH(NOMBRE_TIPO[f.trabajo]||f.trabajo||"")})</small><br>
+      <small>${escH(f.cliente||"")}${f.dir?" · "+escH(f.dir):""}${f.pob?" · "+escH(f.pob):""} · ${(f.materiales||[]).length} materiales</small>
+      <div class="g" style="margin-top:6px"><label>Día del trabajo <input type="date" id="dd_${k}" value="${sug}"></label>
+      <label>Hasta (si son varios días) <input type="date" id="dh_${k}"></label>
+      <label>Nota (quién lo manda, con quién…) <input id="dn_${k}" placeholder="p. ej. con un compañero"></label></div></div>`}).join("");
+  $("pideDia").classList.add("on");
+}
+function guardarDias(){
+  for(const k of colaDia){const f=FICHAS[k];if(!f)continue;
+    const d=$("dd_"+k).value||isoHoy(), h=$("dh_"+k).value, n=$("dn_"+k).value.trim();
+    Object.assign(f,{dia:d,diaFin:h&&h>d?h:null,diaManual:true,avisoDia:false});if(n)f.notaDia=n;}
+  guardarEstadoFichas();pintarSelector();$("pideDia").classList.remove("on");
+  avisoGuardado(`✔ ${colaDia.length} ficha(s) en el calendario`);
+  calSel=FICHAS[colaDia[0]].dia;const dd=new Date(calSel+"T12:00");calMes=new Date(dd.getFullYear(),dd.getMonth(),1);colaDia=[];vista("cal");
+}
+/* ===== v0.12 · DATOS DEL TÉCNICO: nombre, siglas y número (personal de cada uno) ===== */
+function abrirSetup(){$("st_nom").value=LS.get("tecnico","");$("st_sig").value=SIG();$("st_num").value=LS.get("ultimoAAK","")||"";ejemploSig();$("setupTec").classList.add("on")}
+function ejemploSig(){const s=($("st_sig").value||"XXX").toUpperCase().trim(),n=parseInt($("st_num").value)||0;$("st_ej").innerHTML=`Tu próximo parte será <b>${escH(s)}${String(n+1).padStart(3,"0")}</b>.`}
+["st_sig","st_num"].forEach(i=>$(i).addEventListener("input",ejemploSig));
+function guardarTecnico(){
+  const s=$("st_sig").value.toUpperCase().replace(/[^A-ZÑ]/g,""),n=parseInt($("st_num").value);
+  if(!s){alert("Pon tus siglas (las letras de tu talonario).");return}
+  LS.set("tecnico",$("st_nom").value.trim());LS.set("siglas",s);if(!isNaN(n))LS.set("ultimoAAK",n);
+  $("setupTec").classList.remove("on");pintarTecnico();
+  if($("nparte").dataset.auto||!$("nparte").value){$("nparte").value=fmtAAK(ultimoAAK()+1);$("nparte").dataset.auto=1}
+  pintarNumeracion();pintarHistorial();sync();avisoGuardado("✔ Datos de técnico guardados");
+}
+function cambiarTecnico(){abrirSetup()}
+function pintarTecnico(){$("nomTec").textContent=LS.get("tecnico","")||"técnico"}
+// primera vez: si ya había numeración de antes (móvil de Ayoub) se queda AAK; si no, se piden los datos
+if(!LS.get("siglas","")){ if(localStorage.getItem("ultimoAAK")||LS.get("historialAAK",[]).length) LS.set("siglas","AAK"); else setTimeout(abrirSetup,600); }
+// móvil de Ayoub de antes: el 321 venía fijo en el código y nunca se guardó → se guarda ahora (o el mayor enviado)
+if(SIG()==="AAK"&&!localStorage.getItem("ultimoAAK")) LS.set("ultimoAAK",Math.max(321,...LS.get("historialAAK",[]).map(h=>h.n||0)));
+pintarTecnico(); if($("nparte").dataset.auto){$("nparte").value=fmtAAK(ultimoAAK()+1)} pintarNumeracion();
+
+/* ===== ARREGLO: los recuadros de firma se medían con la app en Inicio (ocultos → tamaño 0) y no se podía firmar.
+   Ahora se ajustan al entrar en «Parte» y al girar el móvil, conservando lo firmado. ===== */
+function ajustarFirmas(){
+  for(const id of ["sigT","sigC"]){const c=$(id),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;
+    if(!r.width)continue; const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr); if(c.width===W&&c.height===H)continue;
+    const antes=c.dataset.f&&c.width>0?c.toDataURL("image/png"):null;
+    c.width=W;c.height=H;const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.lineWidth=2;x.lineCap="round";x.strokeStyle="#1a3a8a";
+    if(antes){const im=new Image();im.onload=()=>x.drawImage(im,0,0,r.width,r.height);im.src=antes}}
+}
+const _vistaF=vista; vista=function(v){_vistaF(v);if(v==="parte")requestAnimationFrame(()=>{ajustarFirmas();if(!$("sigT").dataset.f&&LS.get("miFirma",null))ponerMiFirma(true)})};
+addEventListener("resize",()=>{if(document.body.classList.contains("v-parte"))ajustarFirmas()});
+
+/* ===== FIRMA DEL TÉCNICO GUARDADA: se pone sola en cada parte nuevo ===== */
+function guardarMiFirma(){ajustarFirmas();const c=$("sigT");if(!c.dataset.f||!c.width){alert("Firma primero en el recuadro del técnico.");return}LS.set("miFirma",c.toDataURL("image/png"));infoFirma();avisoGuardado("✔ Firma guardada")}
+function ponerMiFirma(silencio){let u=LS.get("miFirma",null);if(u&&u.length<100){LS.set("miFirma",null);u=null}if(!u){if(silencio)return;alert("Todavía no has guardado tu firma: firma y pulsa «Guardar como mi firma».");return}
+  const c=$("sigT"),img=new Image();img.onload=()=>{const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width/devicePixelRatio,c.height/devicePixelRatio);c.dataset.f=1;guardarBorradorPronto()};img.src=u}
+function infoFirma(){$("firmaInfo").textContent=LS.get("miFirma",null)?"✔ Tienes tu firma guardada: se pone sola en cada parte.":"Firma una vez y pulsa «Guardar como mi firma»: ya no tendrás que firmar más."}
+const _cargarFirma=cargarFicha; // tras cargar un parte sin firma de técnico, se pone la guardada
+cargarFicha=function(fr){_cargarFirma(fr);infoFirma();setTimeout(()=>{if(!$("sigT").dataset.f&&LS.get("miFirma",null))ponerMiFirma(true)},80)};
+infoFirma(); setTimeout(()=>{if(!$("sigT").dataset.f&&LS.get("miFirma",null))ponerMiFirma(true)},300);
+
+/* ===== DICTADO POR VOZ (Chrome Android: usa el reconocimiento de voz de Google, necesita cobertura) ===== */
+const Reco=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recoActivo=null;
+function escuchar(btn,alTerminar){
+  if(!Reco){alert("Este navegador no tiene dictado por voz. En Android usa Chrome (o el micrófono del teclado).");return}
+  if(recoActivo){recoActivo.stop();return}
+  const r=new Reco();r.lang="es-ES";r.interimResults=false;r.maxAlternatives=1;r.continuous=false;
+  recoActivo=r;if(btn)btn.classList.add("on");
+  r.onresult=e=>{const t=[...e.results].map(x=>x[0].transcript).join(" ").trim();if(t)alTerminar(t)};
+  r.onerror=e=>{if(e.error!=="no-speech"&&e.error!=="aborted")alert("Dictado: "+(e.error==="not-allowed"?"permite el micrófono a la app":e.error==="network"?"sin cobertura no hay dictado":e.error))};
+  r.onend=()=>{recoActivo=null;if(btn)btn.classList.remove("on")};
+  try{r.start()}catch(e){recoActivo=null;if(btn)btn.classList.remove("on")}
+}
+function dictar(id,añadir){
+  const btn=event&&event.currentTarget;
+  escuchar(btn,t=>{let s=t.charAt(0).toUpperCase()+t.slice(1);if(!/[.!?]$/.test(s))s+=".";
+    const e=$(id);e.value=añadir&&e.value.trim()?e.value.trim()+" "+s:(id==="extra"||id==="hx_mot"?s.replace(/\.$/,""):s);
+    if(id==="prox")e.dataset.man=1;
+    if(id==="extra")genTexto(); e.dispatchEvent(new Event("input",{bubbles:true}));avisoGuardado("🎤 "+t.slice(0,40))});
+}
+// «temperatura 40, presión 6 coma 5, combustible 90, auxiliar 80, tensión 27,9, batería 1 carga 100 vida 92, batería 2…, horas 424, arranques 300»
+const NUMS={cero:0,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,cien:100};
+function leerMedidas(t){
+  t=t.toLowerCase().replace(/(\d)\s*(coma|punto|con)\s*(\d)/g,"$1,$3").replace(/\b(cero|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|cien)\b/g,m=>NUMS[m]).replace(/por ciento|%/g,"");
+  const n="(\\d+(?:[.,]\\d+)?)", out={}, pon=(k,re)=>{const m=t.match(re);if(m)out[k]=m[1].replace(".",",")};
+  pon("temp",new RegExp("temperatura\\D{0,20}?"+n));
+  pon("pres",new RegExp("presi[oó]n\\D{0,20}?"+n));
+  pon("volt",new RegExp("(?:tensi[oó]n|cargador|voltaje|voltios)\\D{0,20}?"+n));
+  pon("caux",new RegExp("auxiliar\\D{0,12}?"+n));
+  pon("cpri",new RegExp("(?:principal|combustible|gasoil|gasoleo|gasóleo|dep[oó]sito)(?!\\s*auxiliar)\\D{0,12}?"+n));
+  pon("horas",new RegExp("horas?(?: de funcionamiento)?\\D{0,8}?"+n));
+  pon("arr",new RegExp("arranques?\\D{0,8}?"+n));
+  for(const b of ["1","2"]){const seg=t.match(new RegExp("bater[ií]a\\s*"+b+"([^]*?)(?=bater[ií]a\\s*\\d|horas|arranques|$)"));
+    if(seg){const c=seg[1].match(new RegExp("carga\\D{0,6}?"+n)),v=seg[1].match(new RegExp("vida\\D{0,6}?"+n));if(c)out["b"+b+"c"]=c[1];if(v)out["b"+b+"v"]=v[1];}}
+  return out;
+}
+function dictarMedidas(){
+  const btn=event&&event.currentTarget;
+  escuchar(btn,t=>{const m=leerMedidas(t),ks=Object.keys(m);
+    if(!ks.length){alert("No he entendido ninguna medida en: «"+t+"». Di el nombre y el número, p. ej. «temperatura 40».");return}
+    ks.forEach(k=>{$(k).value=m[k]});genTexto();guardarBorradorPronto();
+    const NOM={temp:"temperatura",pres:"presión",volt:"tensión",caux:"comb. auxiliar",cpri:"comb. principal",horas:"horas",arr:"arranques",b1c:"bat1 carga",b1v:"bat1 vida",b2c:"bat2 carga",b2v:"bat2 vida"};
+    alert("Apuntado: "+ks.map(k=>NOM[k]+" "+m[k]).join(" · "))});
+}
+
+/* ===== RESUMEN DE HORAS: totales del mes, del año y por tipo + PDF del mes ===== */
+function pintarTotalesHx(){
+  const l=LS.get("horasExtra",[]),mes=$("hx_dia").value.slice(0,7)||isoHoy().slice(0,7),y=mes.slice(0,4);
+  const delMes=l.filter(e=>e.dia.startsWith(mes)),tot=delMes.reduce((s,e)=>s+(e.horas||0),0),anio=l.filter(e=>e.dia.startsWith(y)).reduce((s,e)=>s+(e.horas||0),0);
+  const tipos={};delMes.forEach(e=>tipos[e.tipo]=(tipos[e.tipo]||0)+(e.horas||0));
+  const [yy,mm]=mes.split("-");
+  $("hx_tot").innerHTML=`<div class="lista" style="margin:0;background:#f4f7ff"><b style="font-size:16px">${MESES[+mm-1]} ${yy}: ${fmtN(tot)} h</b> <small>(${delMes.length} apunte${delMes.length===1?"":"s"})</small>
+    ${Object.keys(tipos).length?`<br><small>${Object.entries(tipos).map(([k,v])=>`${escH(k)}: <b>${fmtN(v)} h</b>`).join(" · ")}</small>`:""}
+    <br><small>Total del año ${y}: <b>${fmtN(anio)} h</b></small>
+    <div class="row" style="margin-top:6px"><button onclick="pdfHoras('${mes}')">📄 Resumen del mes en PDF</button></div></div>`;
+}
+async function pdfHoras(mes){
+  if(!window.jspdf){alert("Falta la librería del PDF.");return}
+  const l=LS.get("horasExtra",[]).filter(e=>e.dia.startsWith(mes)).sort((a,b)=>a.dia.localeCompare(b.dia));
+  const [yy,mm]=mes.split("-"),{jsPDF}=window.jspdf,d=new jsPDF({unit:"mm",format:"a4"});
+  const nom=LS.get("tecnico","")||"Técnico",tit=`Horas extra y fichajes · ${MESES[+mm-1]} ${yy}`;
+  d.setFont("helvetica","bold");d.setFontSize(15);d.text(tit,15,18);
+  d.setFont("helvetica","normal");d.setFontSize(10);d.text(`${nom}${SIG()?" ("+SIG()+")":""} · SAT Genesal Energy · generado el ${new Date().toLocaleDateString("es-ES")}`,15,25);
+  let y=35;const col=[15,40,62,105,140];
+  const cab=()=>{d.setFont("helvetica","bold");["Día","Horas","Tipo","Trabajo","Motivo / horario"].forEach((h,i)=>d.text(h,col[i],y));d.line(15,y+2,195,y+2);y+=8;d.setFont("helvetica","normal")};
+  cab();
+  for(const e of l){
+    const mot=[e.ent||e.sal?`${e.ent||"?"}-${e.sal||"?"}`:"",e.motivo||""].filter(Boolean).join(" · ");
+    const lin=d.splitTextToSize(mot,55),trab=d.splitTextToSize(e.trabajo||"—",33),alto=Math.max(lin.length,trab.length,1)*5;
+    if(y+alto>280){d.addPage();y=20;cab()}
+    d.text(e.dia.split("-").reverse().join("/"),col[0],y);d.text("+"+fmtN(e.horas||0)+" h",col[1],y);d.text(d.splitTextToSize(e.tipo,40),col[2],y);d.text(trab,col[3],y);d.text(lin,col[4],y);y+=alto+2;
+  }
+  const tot=l.reduce((s,e)=>s+(e.horas||0),0),tipos={};l.forEach(e=>tipos[e.tipo]=(tipos[e.tipo]||0)+(e.horas||0));
+  if(y>255){d.addPage();y=20}
+  d.line(15,y,195,y);y+=8;d.setFont("helvetica","bold");d.setFontSize(12);d.text(`TOTAL DEL MES: ${fmtN(tot)} h`,15,y);y+=7;
+  d.setFont("helvetica","normal");d.setFontSize(10);Object.entries(tipos).forEach(([k,v])=>{d.text(`${k}: ${fmtN(v)} h`,15,y);y+=5});
+  if(!l.length)d.text("No hay horas apuntadas este mes.",15,y+5);
+  const blob=d.output("blob"),nombre=`Horas_${SIG()||"tecnico"}_${mes}.pdf`,file=new File([blob],nombre,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone/i.test(navigator.userAgent)){try{await navigator.share({files:[file],title:tit});return}catch(e){if(e.name==="AbortError")return}}
+  const u=URL.createObjectURL(blob);window.open(u,"_blank")||(location=u);
+}
+const _pintarHX=pintarHorasExtra; pintarHorasExtra=function(){_pintarHX();pintarTotalesHx()};
+$("hx_dia").addEventListener("change",pintarTotalesHx);
+
+// pide al móvil que guarde los datos para siempre (en una app instalada se concede solo)
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+BD.abrir().catch(e=>console.warn("IndexedDB",e));
+</script>
+<script>
+/* ================= v0.13 · PULIDO (pedido por Ayoub el 29/11) =================
+   3 revisar antes de enviar · 4 deshacer · 5 parte en secciones plegables · 6 barra de botones del parte (móvil)
+   8 botones +/− · 9 dictar todo el parte · 10 plantillas de «lo extra» · 11 inicio con la semana y km
+   13 avisos de la ficha en el calendario · 14 bienvenida en 3 pasos · 16 copia semanal · 17 PIN */
+(function(){const s=document.createElement("style");s.textContent=`
+  main section>h2{cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center}
+  main section>h2::after{content:"▾";font-size:14px;color:var(--mut)} main section.plegada>h2::after{content:"▸"}
+  main section.plegada>:not(h2){display:none!important} main section.plegada{padding-bottom:6px}
+  .plegarTodo{display:flex;gap:6px;justify-content:flex-end;margin-bottom:6px} .plegarTodo button{padding:4px 10px;font-size:12px}
+  #barraParte{display:none}
+  .paso{display:flex;align-items:center;gap:4px} .paso button{width:44px;height:40px;padding:0;font-size:20px;flex:0 0 auto} .paso input{text-align:center}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:5px 10px;font-size:13px;cursor:pointer}
+  .chip.mia{background:#f4f7ff;border-color:#c9d8f5} .chip i{font-style:normal;margin-left:6px;color:var(--mut)}
+  .deshacer{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;background:#222;color:#fff;border-radius:22px;padding:8px 8px 8px 16px;display:none;align-items:center;gap:12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+  .deshacer.on{display:flex} .deshacer button{background:#fff;color:#222;border:none;border-radius:16px;padding:6px 12px;font-weight:600}
+  .aviso-ficha{color:var(--warn)} .tj.warn::before{content:"⚠ "}
+  .avisoCopia{background:#fff4e5;border:1px solid #f0d2a8;border-radius:10px;padding:10px 12px;margin-top:12px}
+  #bloqueo{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
+  #bloqueo.on{display:flex} #bloqueo input{max-width:220px;font-size:28px;text-align:center;letter-spacing:8px}
+  .pasosBienv{display:flex;gap:6px;margin:6px 0} .pasosBienv span{flex:1;height:5px;border-radius:3px;background:var(--line)} .pasosBienv span.on{background:var(--acc)}
+  #st_firma{height:150px}
+  @media (max-width:600px){
+    body.v-parte header .pbtn:not(select){display:none!important}
+    body.v-parte #barraParte{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:14;background:#fff;border-top:1px solid var(--line);padding:6px}
+    #barraParte button{padding:8px 2px;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px}
+    #barraParte button .ic{font-size:20px} body.v-parte{padding-bottom:160px}
+    .deshacer{bottom:100px} body.v-parte .deshacer{bottom:160px}
+  }`;document.head.appendChild(s)})();
+
+/* ---- 6 · barra de botones del parte (móvil) ---- */
+(function(){const b=document.createElement("div");b.id="barraParte";b.className="noprint";
+  b.innerHTML=`<button onclick="$('filePDF').click()"><span class="ic">📎</span>Ficha</button><button onclick="revisar()"><span class="ic">✔</span>Revisar</button><button onclick="verPDF()"><span class="ic">📄</span>PDF</button><button class="pri" onclick="enviar()"><span class="ic">✉</span>Enviar</button>`;
+  document.body.appendChild(b)})();
+
+/* ---- 5 · parte en secciones plegables (en el móvil empiezan cerradas, salvo la cabecera y el texto) ---- */
+const esMovil=()=>matchMedia("(max-width:600px)").matches;
+function prepararSecciones(){
+  const ss=[...document.querySelectorAll("main section")].filter(s=>s.querySelector(":scope>h2"));
+  ss.forEach(s=>{const h=s.querySelector(":scope>h2");if(h.dataset.pl)return;h.dataset.pl=1;h.addEventListener("click",()=>s.classList.toggle("plegada"))});
+  if(!document.querySelector(".plegarTodo")){const d=document.createElement("div");d.className="plegarTodo noprint";
+    d.innerHTML=`<button onclick="plegar(false)">Abrir todo</button><button onclick="plegar(true)">Cerrar todo</button>`;const m=document.querySelector("main");m.insertBefore(d,m.firstChild)}
+}
+function plegar(cerrar){document.querySelectorAll("main section").forEach((s,i)=>{if(!s.querySelector(":scope>h2"))return;
+  const t=s.querySelector(":scope>h2").textContent.toLowerCase(); s.classList.toggle("plegada",cerrar&&!(/cabecera|observaciones/.test(t)))})}
+prepararSecciones(); if(esMovil())plegar(true);
+// al revisar o al ir a un campo, se abre su sección
+function abrirSeccionDe(el){const s=el&&el.closest&&el.closest("main section");if(s)s.classList.remove("plegada")}
+document.addEventListener("focusin",e=>abrirSeccionDe(e.target));
+
+/* ---- 3 · revisar antes de enviar ---- */
+const _revisarS=revisar; revisar=function(){abrirSeccionDe($("avisos"));return _revisarS()};
+const _enviar=enviar;
+enviar=async function(){abrirSeccionDe($("avisos"));const ok=revisar();
+  if(!ok){const n=$("avisos").querySelectorAll("li:not(.ok)").length;
+    if(!confirm(`La revisión ha encontrado ${n} aviso(s) (los tienes en pantalla).\n¿Enviar el parte igualmente?`))return}
+  return _enviar()};
+
+/* ---- 4 · deshacer (6 segundos) al borrar ---- */
+let tDesh=null;
+function conDeshacer(texto,restaurar){let e=$("deshacer");if(!e){e=document.createElement("div");e.id="deshacer";e.className="deshacer";document.body.appendChild(e)}
+  e.innerHTML=`<span>${escH(texto)}</span><button>↩ Deshacer</button>`;e.classList.add("on");clearTimeout(tDesh);
+  e.querySelector("button").onclick=async()=>{clearTimeout(tDesh);e.classList.remove("on");await restaurar();avisoGuardado("↩ Recuperado")};
+  tDesh=setTimeout(()=>e.classList.remove("on"),6000)}
+borrarFinal=async function(id){const p=await BD.uno(id);if(!p)return;await BD.quitar(id);pintarFinalizados();
+  conDeshacer(`Borrado ${p.aak||"el parte"}`,async()=>{await BD.poner(p);pintarFinalizados()})};
+borrarHoraExtra=function(id){const l=LS.get("horasExtra",[]),x=l.find(e=>e.id===id);if(!x)return;LS.set("horasExtra",l.filter(e=>e.id!==id));pintarHorasExtra();
+  conDeshacer(`Borradas ${fmtN(x.horas)} h`,()=>{LS.set("horasExtra",[...LS.get("horasExtra",[]),x]);pintarHorasExtra()})};
+quitarFicha=function(){const k=$("selFicha").value,f=FICHAS[k];if(!f||!f.pdf)return;const bor=localStorage.getItem("borrador_"+k);
+  delete FICHAS[k];guardarEstadoFichas();pintarSelector("blank");cargarFicha();
+  conDeshacer(`Quitada ${corto(f)}`,()=>{FICHAS[k]=f;guardarEstadoFichas();if(bor)localStorage.setItem("borrador_"+k,bor);pintarSelector(k);$("selFicha").value=k;cargarFicha()})};
+
+/* ---- 8 · (botones − / + quitados el 29/11: Ayoub prefiere el teclado) ---- */
+
+/* ---- 9 · dictar TODO el parte de una vez ---- */
+function leerTodo(t){
+  const r={med:leerMedidas(t),f:[],otros:[]},l=t.toLowerCase();
+  const F={c:/filtros? (?:de )?(?:combustible|gasoil|gas[oó]leo)/,ac:/filtros? (?:de )?aceite/,ai:/filtros? (?:de )?aire/,re:/filtros? (?:de )?(?:refrigerante|anticongelante)/};
+  for(const k in F)if(F[k].test(l))r.f.push(k);
+  if(/cambio de aceite|cambiado el aceite|cambio el aceite/.test(l))r.aceite=true;
+  if(/vac[ií]o/.test(l))r.vac=true; if(/con carga|en carga/.test(l))r.carga=true; if(/conmutaci[oó]n/.test(l))r.conm=true;
+  r.concl=/inoperativo|no funciona|parado/.test(l)?"inop":/sin terminar|pendiente de (?:terminar|finalizar)|vuelvo mañana/.test(l)?"sig":/no resuelta|no se ha resuelto/.test(l)?"pend":/operativo|funciona bien|funcionando/.test(l)?"op":null;
+  // apartados por nombre: «observaciones …», «lo extra …», «próxima visita …», «motivo …», «queda pendiente …»
+  const DEST={observacion:"extra",observaciones:"extra",extra:"extra","lo extra":"extra",ademas:"extra",además:"extra","proxima visita":"prox","próxima visita":"prox",motivo:"motivo","queda pendiente":"pendTxt"};
+  const re=/(próxima visita|proxima visita|observaciones?|lo extra|extra|además|ademas|motivo|queda pendiente)[:,]?\s+/gi, ms=[...t.matchAll(re)];
+  r.sec={};
+  ms.forEach((m,i)=>{const fin=i+1<ms.length?ms[i+1].index:t.length;let v=t.slice(m.index+m[0].length,fin).trim()
+      .replace(/[,.]?\s*(?:y\s+)?(?:el\s+)?(?:grupo\s+)?(?:queda\s+)?(?:in)?operativo\.?$/i,"").replace(/[,.\s]+$/,"");
+    const k=DEST[m[1].toLowerCase()];if(k&&v)r.sec[k]=(r.sec[k]?r.sec[k]+". ":"")+v.charAt(0).toUpperCase()+v.slice(1)});
+  if(r.sec.extra)r.extra=r.sec.extra;
+  return r;
+}
+function dictarTodo(){
+  const btn=event&&event.currentTarget;
+  escuchar(btn,t=>{const r=leerTodo(t),dic=[];
+    Object.entries(r.med).forEach(([k,v])=>{$(k).value=v;dic.push(k+" "+v)});
+    r.f.forEach(k=>{$("f_"+k).dataset.man="on";dic.push("filtro "+k)});
+    if(r.aceite){$("g0").dataset.man="on";dic.push("cambio de aceite")}
+    if(r.vac){$("p_vac").checked=true;dic.push("prueba en vacío")} if(r.carga){$("p_carga").checked=true;dic.push("con carga")} if(r.conm){$("p_conm").checked=true;dic.push("conmutación")}
+    if(r.concl){const x=document.querySelector(`input[name=c][value=${r.concl}]`);if(x){x.checked=true;dic.push("conclusión: "+r.concl)}}
+    if(r.extra){$("extra").value=r.extra;dic.push("observaciones: «"+r.extra+"»")}
+    if(r.sec.motivo){$("motivo").value=r.sec.motivo;dic.push("motivo: «"+r.sec.motivo+"»")}
+    if(r.sec.pendTxt){$("pendTxt").value=r.sec.pendTxt;dic.push("pendiente: «"+r.sec.pendTxt+"»")}
+    if(r.sec.prox){$("prox").value=r.sec.prox+".";$("prox").dataset.man=1;dic.push("próxima visita: «"+r.sec.prox+"»")}
+    genTexto();guardarBorradorPronto();
+    alert(dic.length?"Apuntado: "+dic.join(" · "):"No he entendido nada en: «"+t+"»")});
+}
+(function(){const b=document.querySelector("button[onclick='dictarMedidas()']");if(!b)return;
+  const n=document.createElement("button");n.className="noprint mic pri";n.textContent="🎤 Dictar todo el parte";n.onclick=dictarTodo;n.style.marginLeft="6px";
+  n.title="Di de una vez medidas, filtros cambiados, pruebas, «observaciones …» y cómo queda el grupo";b.after(n)})();
+
+/* ---- 10 · plantillas de «lo extra» (las tuyas se guardan) ---- */
+const PLANT_BASE=["Se cambia configuración de preferencia de arranque","Se rellena anticongelante","Se aplica biocida en el depósito","Se purga el circuito de gasoil","Se limpia el radiador","Se ajusta la tensión de correas","Se reaprietan bornes de batería","Se deja el grupo en automático","Se notifica al cliente"];
+function pintarChips(){let c=$("chipsExtra");if(!c){c=document.createElement("div");c.id="chipsExtra";c.className="chips noprint";$("extra").closest("label").after(c)}
+  const mias=LS.get("plantillasExtra",[]);
+  c.innerHTML=[...mias.map((t,i)=>`<span class="chip mia" onclick="usarPlantilla(${JSON.stringify(t).replace(/"/g,"&quot;")})">${escH(t)}<i onclick="event.stopPropagation();quitarPlantilla(${i})">✕</i></span>`),
+    ...PLANT_BASE.filter(t=>!mias.includes(t)).map(t=>`<span class="chip" onclick="usarPlantilla(${JSON.stringify(t).replace(/"/g,"&quot;")})">${escH(t)}</span>`),
+    `<span class="chip" onclick="guardarPlantilla()">＋ Guardar lo escrito</span>`].join("")}
+function usarPlantilla(t){const e=$("extra"),v=e.value.trim().replace(/\.$/,"");e.value=v?v+". "+t:t;genTexto();guardarBorradorPronto()}
+function guardarPlantilla(){const v=$("extra").value.trim().replace(/\.$/,"");if(!v){alert("Escribe primero el texto en «Lo extra».");return}
+  const m=LS.get("plantillasExtra",[]);if(!m.includes(v)){m.unshift(v);LS.set("plantillasExtra",m.slice(0,20))}pintarChips();avisoGuardado("✔ Plantilla guardada")}
+function quitarPlantilla(i){const m=LS.get("plantillasExtra",[]),t=m.splice(i,1)[0];LS.set("plantillasExtra",m);pintarChips();conDeshacer("Plantilla quitada",()=>{const n=LS.get("plantillasExtra",[]);n.splice(i,0,t);LS.set("plantillasExtra",n);pintarChips()})}
+// (plantillas de «lo extra» quitadas el 29/11: saturaban la pantalla; «lo extra» se escribe a mano o se dicta)
+
+/* ---- 13 · avisos de la ficha (lo recomendado en la visita anterior) en el calendario ---- */
+const avisoDe=f=>{const r=String(f.recomendado||"").trim();return r&&!/^\(|sin trabajos|añadida a mano|^—$/i.test(r)?r:""};
+const _itemFicha=itemFicha;
+itemFicha=function([k,f]){let h=_itemFicha([k,f]);const a=avisoDe(f);
+  return a?h.replace('<div class="t">',`<div class="t"><div class="aviso-ficha"><small>⚠️ ${escH(a.slice(0,160))}</small></div>`):h};
+const _pintarCalA=pintarCal;
+pintarCal=function(){_pintarCalA();document.querySelectorAll("#calMes .tj").forEach(sp=>{const f=Object.values(FICHAS).find(x=>x.nombre===sp.title);if(f&&!f.hecho&&avisoDe(f))sp.classList.add("warn")})}; // los ya hechos no llevan ⚠ (no caben y ya no importa)
+
+/* ---- 11 · Inicio: la semana (lun-vie) con dónde y los km ---- */
+const _pintarInicioS=pintarInicio;
+pintarInicio=function(){_pintarInicioS();
+  // compacto: una línea por trabajo (día · grupo · población · km); al tocarla se ve la dirección y el aviso
+  const l=lunesRef?lunesRef():lunesDe(isoHoy()), hoy=isoHoy();let h=`<h3>🗓️ Semana del ${l.getDate()}/${l.getMonth()+1}</h3>`;let hay=false;
+  const pueblo=f=>String(f.pob||"").replace(/\b\d{5}\b/,"").trim()||"—";
+  for(let i=0;i<5;i++){const d=new Date(l);d.setDate(l.getDate()+i);const s=iso(d);
+    const tj=fichasLista().filter(x=>!sinDia(x)&&enDia(x[1],s)), nota=(SANDRA.notasDia||{})[s], dn=["Lun","Mar","Mié","Jue","Vie"][i]+" "+d.getDate();
+    if(!tj.length&&!nota)continue;hay=true;
+    if(!tj.length){h+=`<div class="sem${s===hoy?" hoy":""}"><span class="sd">${dn}</span><span class="sn"><small>${escH(nota)}</small></span></div>`;continue}
+    tj.forEach(([k,f],j)=>{h+=`<details class="sem${s===hoy?" hoy":""}"><summary><span class="sd">${j?"":dn}</span><span class="sn">${f.hecho?"✔ ":""}${escH(corto(f))}${avisoDe(f)?" ⚠️":""}</span><span class="sk">${escH(pueblo(f))}${f.ruta&&f.ruta.km?` · ${f.ruta.km} km`:""}</span></summary>
+      <div class="sdet">📍 ${escH([f.centro||f.cliente,f.dir&&f.dir!==f.centro?f.dir:"",f.pob].filter(Boolean).join(" · ")||"(sin dirección)")}${f.ruta&&f.ruta.km?`<br>🚗 ${f.ruta.km} km ×2 · ${f.ruta.h} h ×2`:""}${avisoDe(f)?`<br>⚠️ ${escH(avisoDe(f).slice(0,140))}`:""}</div></details>`})}
+  const sd=fichasLista().filter(sinDia).length;
+  $("inicioHoy").innerHTML=(hay?h:`<h3>🗓️ Esta semana</h3><small>No hay trabajos esta semana.</small>`)+(sd?`<div class="sem"><small>⚠️ ${sd} ficha(s) sin día → <a href="#" onclick="vista('cal');return false">calendario</a></small></div>`:"");
+  const ac=$("avisoCopia");if(ac)ac.hidden=true; // el aviso de copia vive en Finalizados → Guardado
+};
+
+/* ---- 16 · copia de seguridad semanal: la app te la pide (los domingos o si hace +7 días) ---- */
+function pintarAvisoCopia(){let a=$("avisoCopia");if(!a){a=document.createElement("div");a.id="avisoCopia";a.className="avisoCopia";$("inicioHoy").after(a)}
+  const u=LS.get("ultimaCopia",null),dias=u?(Date.now()-new Date(u))/864e5:999,domingo=new Date().getDay()===0&&(!u||u.slice(0,10)!==isoHoy());
+  const hay=Object.keys(FICHAS).length>1||LS.get("horasExtra",[]).length;
+  if(hay&&(dias>7||domingo)){a.hidden=false;a.innerHTML=`<b>💾 Toca la copia de seguridad semanal</b><br><small>${u?"La última fue el "+new Date(u).toLocaleDateString("es-ES"):"Todavía no has hecho ninguna"}. Guárdala en tu Google Drive: así no pierdes partes ni horas si cambias de móvil.</small><div class="row" style="margin-top:6px"><button class="pri" onclick="exportarCopia().then(pintarInicio)">⬇ Hacer la copia ahora</button></div>`}
+  else a.hidden=true}
+
+/* ---- 14 · bienvenida en 3 pasos (datos · firma · correo de la oficina) ---- */
+let pasoB=1;
+abrirSetup=function(){pasoB=1;pintarBienvenida();$("setupTec").classList.add("on")};
+function pintarBienvenida(){
+  const box=$("setupTec").firstElementChild;
+  const bar=`<div class="pasosBienv">${[1,2,3].map(i=>`<span class="${i<=pasoB?"on":""}"></span>`).join("")}</div>`;
+  if(pasoB===1)box.innerHTML=`<h3>👷 Bienvenido · 1 de 3: tus datos</h3>${bar}<small>Solo la primera vez. Se guarda en este móvil (lo cambias luego en Inicio → «cambiar»).</small>
+    <div class="g" style="margin-top:8px"><label>Tu nombre <input id="st_nom" value="${escH(LS.get("tecnico",""))}" placeholder="p. ej. Ayoub"></label>
+    <label>Tus siglas (las de tu talonario) <input id="st_sig" value="${escH(SIG())}" placeholder="p. ej. AAK" style="text-transform:uppercase" maxlength="6"></label>
+    <label>Último nº de parte que has enviado <input id="st_num" inputmode="numeric" value="${escH(localStorage.getItem("ultimoAAK")||"")}" placeholder="p. ej. 321"></label></div>
+    <small id="st_ej"></small><button class="bt pri" onclick="pasoBienv(2)">Siguiente →</button>`;
+  if(pasoB===2)box.innerHTML=`<h3>✍ 2 de 3: tu firma</h3>${bar}<small>Firma con el dedo. Se pondrá sola en cada parte (la puedes cambiar cuando quieras).</small>
+    <canvas id="st_firma"></canvas><div class="row"><button onclick="limpiarFirmaB()">Borrar</button></div>
+    <button class="bt pri" onclick="pasoBienv(3)">Siguiente →</button><button class="bt" onclick="pasoB=1;pintarBienvenida()">← Atrás</button>`;
+  if(pasoB===3)box.innerHTML=`<h3>✉ 3 de 3: correo de la oficina</h3>${bar}<small>A este correo irá siempre una copia de cada parte (p. ej. el de Sandra). Lo puedes dejar vacío.</small>
+    <label style="margin-top:8px">Correo de la oficina <input id="st_ofi" type="email" value="${escH(localStorage.getItem("omail")||"")}" placeholder="oficina@empresa.com"></label>
+    <button class="bt pri" onclick="terminarBienv()">✔ Empezar a usar la app</button><button class="bt" onclick="pasoB=2;pintarBienvenida()">← Atrás</button>`;
+  if(pasoB===1){["st_sig","st_num"].forEach(i=>$(i).addEventListener("input",ejemploSig));ejemploSig()}
+  if(pasoB===2)requestAnimationFrame(prepararFirmaB);
+}
+let datosB={},firmaB=null;
+function pasoBienv(n){
+  if(pasoB===1){const s=$("st_sig").value.toUpperCase().replace(/[^A-ZÑ]/g,"");if(!s){alert("Pon tus siglas (las letras de tu talonario).");return}
+    datosB={nom:$("st_nom").value.trim(),sig:s,num:parseInt($("st_num").value)}}
+  if(pasoB===2){const c=$("st_firma");if(c.dataset.f)firmaB=c.toDataURL("image/png")}
+  pasoB=n;pintarBienvenida();
+}
+function prepararFirmaB(){const c=$("st_firma"),r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;
+  const x=c.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.lineWidth=2;x.lineCap="round";x.strokeStyle="#1a3a8a";let d=false;
+  const p=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e));c.dataset.f=1};c.onpointermove=e=>{if(d){x.lineTo(...p(e));x.stroke()}};c.onpointerup=()=>d=false;
+  const u=firmaB||LS.get("miFirma",null);if(u&&u.length>100){const im=new Image();im.onload=()=>{x.drawImage(im,0,0,r.width,r.height);c.dataset.f=1};im.src=u}}
+function limpiarFirmaB(){const c=$("st_firma");c.getContext("2d").clearRect(0,0,c.width,c.height);delete c.dataset.f;firmaB=null}
+function terminarBienv(){
+  LS.set("tecnico",datosB.nom||"");LS.set("siglas",datosB.sig);if(!isNaN(datosB.num))LS.set("ultimoAAK",datosB.num);
+  if(firmaB)LS.set("miFirma",firmaB);
+  const o=$("st_ofi").value.trim();localStorage.setItem("omail",o);$("omail").value=o;
+  $("setupTec").classList.remove("on");pintarTecnico();infoFirma();
+  if($("nparte").dataset.auto||!$("nparte").value){$("nparte").value=fmtAAK(ultimoAAK()+1);$("nparte").dataset.auto=1}
+  pintarNumeracion();pintarHistorial();sync();avisoGuardado("✔ Listo, ya puedes trabajar");
+}
+
+/* ---- 17 · PIN para abrir la app (opcional) ---- */
+const hashPIN=async p=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("parteGenesal:"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+(function(){const d=document.createElement("div");d.id="bloqueo";d.innerHTML=`<div style="font-size:40px">🔒</div><b>Parte Genesal</b><small>Escribe tu PIN</small>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><small id="pinMsg" style="color:var(--warn)"></small>
+  <button class="pri" onclick="probarPIN()">Entrar</button><a href="#" onclick="olvidePIN();return false" style="font-size:12px">He olvidado el PIN</a>`;document.body.appendChild(d);
+  $("pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")probarPIN()})})();
+function bloquear(){if(!LS.get("pinHash",null))return;$("bloqueo").classList.add("on");$("pinIn").value="";$("pinMsg").textContent="";setTimeout(()=>$("pinIn").focus(),50)}
+async function probarPIN(){if(await hashPIN($("pinIn").value)===LS.get("pinHash","")){$("bloqueo").classList.remove("on")}else{$("pinMsg").textContent="PIN incorrecto";$("pinIn").value=""}}
+function olvidePIN(){alert("Por seguridad el PIN no se puede ver ni saltar.\nSi lo has olvidado: desinstala la app, vuelve a instalarla y recupera tu última copia de seguridad (Finalizados → «Recuperar una copia»).")}
+async function ponerPIN(){const a=prompt("Nuevo PIN (de 4 a 8 números):");if(a===null)return;if(!/^\d{4,8}$/.test(a)){alert("El PIN tiene que tener de 4 a 8 números.");return}
+  const b=prompt("Repite el PIN:");if(b!==a){alert("No coinciden. No se ha cambiado.");return}LS.set("pinHash",await hashPIN(a));pintarPINcfg();avisoGuardado("🔒 PIN puesto")}
+async function quitarPIN(){const a=prompt("Para quitar el PIN, escribe el PIN actual:");if(a===null)return;if(await hashPIN(a)!==LS.get("pinHash","")){alert("PIN incorrecto.");return}localStorage.removeItem("pinHash");pintarPINcfg();avisoGuardado("PIN quitado")}
+function pintarPINcfg(){let c=$("pinCfg");if(!c){c=document.createElement("div");c.id="pinCfg";c.style.marginTop="10px";$("copiaSeg").appendChild(c)}
+  const on=!!LS.get("pinHash",null);c.innerHTML=`<b>🔒 PIN de la app</b><br><small>${on?"Activado: la app pide el PIN al abrirla y tras 5 min en segundo plano.":"Desactivado. Ponlo si quieres que nadie más pueda ver tus partes y firmas."}</small>
+  <div class="row" style="margin-top:6px"><button onclick="ponerPIN()">${on?"Cambiar PIN":"Poner PIN"}</button>${on?`<button onclick="quitarPIN()">Quitar PIN</button>`:""}</div>`}
+pintarPINcfg(); bloquear();
+let ocultoDesde=0; document.addEventListener("visibilitychange",()=>{if(document.hidden)ocultoDesde=Date.now();else if(ocultoDesde&&Date.now()-ocultoDesde>5*60000)bloquear()});
+
+// repintar con lo nuevo
+if(document.body.classList.contains("v-inicio"))pintarInicio();
+</script>
+<script>
+/* ================= v0.16 · ARREGLOS DE LA BATERÍA DE PRUEBAS (29/11) ================= */
+
+/* ---- dictado: números dichos con letras, «al 100 de carga», miles con punto ---- */
+const UNI={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintiun:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200,trescientos:300,cuatrocientos:400,quinientos:500,seiscientos:600,setecientos:700,ochocientos:800,novecientos:900,mil:1000};
+function palabrasANumeros(t){
+  const pal=t.split(/(\s+)/); let out=[],acc=null,i=0;
+  const flush=()=>{if(acc!==null){out.push(String(acc));acc=null}};
+  for(;i<pal.length;i++){const w0=normT(pal[i]),w=w0.replace(/[,.;:!?]+$/,""),punt=w0.slice(w.length);
+    if(/^\s+$/.test(pal[i])){if(acc===null)out.push(pal[i]);continue}
+    if(w in UNI){const v=UNI[w];if(acc===null)acc=0;if(v===1000)acc=(acc||1)*1000;else acc+=v;if(punt){flush();out.push(punt)}continue}
+    if(w==="y"&&acc!==null&&acc>=30&&acc%10===0){const sig=normT(pal[i+2]||"");if(sig in UNI&&UNI[sig]<10)continue}
+    if(acc!==null){flush();out.push(" ")}out.push(pal[i]);}
+  flush(); return out.join("").replace(/\s{2,}/g," ");
+}
+const _leerMedidasB=leerMedidas;
+leerMedidas=function(t){
+  t=palabrasANumeros(String(t)).replace(/\b(\d{1,3})\.(\d{3})\b(?![.,]\d)/g,"$1$2")
+    .replace(/(?:al\s+)?(\d+(?:[.,]\d+)?)\s*(?:%|por\s*ciento)?\s*de\s+(carga|vida)/gi,"$2 $1")
+    .replace(/(\d+(?:[.,]\d+)?)\s*(?:grados?|º|°)?\s*(?:c\s+)?de\s+(temperatura)/gi,"$2 $1")
+    .replace(/(\d+(?:[.,]\d+)?)\s*(?:bar(?:es)?)?\s*de\s+(presi[oó]n)/gi,"$2 $1");
+  return _leerMedidasB(t);
+};
+const _leerTodoB=leerTodo;
+leerTodo=function(t){
+  const r=_leerTodoB(t), l=normT(palabrasANumeros(t));
+  // filtros: mira lo que viene detrás de cada «filtro(s)» («filtros de aceite y de aire»)
+  const f=new Set();[...l.matchAll(/filtros?\b(.{0,60})/g)].forEach(m=>{const s=m[1].split(/[.;]|\bse\b|\bprueba/)[0];
+    if(/aceite/.test(s))f.add("ac");if(/aire/.test(s))f.add("ai");if(/combustible|gasoil|gasoleo/.test(s))f.add("c");if(/refrigerante|anticongelante/.test(s))f.add("re")});
+  r.f=[...f];
+  // pruebas con «no / sin»
+  if(/sin carga|con carga no|en carga no|no se (?:ha )?(?:podido|pudo) (?:probar )?(?:con|en) carga|no se (?:prueba|probo|ha probado) (?:con|en) carga/.test(l))r.carga=false;
+  if(/sin probar en vacio|no se (?:prueba|probo|ha probado|pudo probar) en vacio/.test(l))r.vac=false;
+  // cómo queda: manda lo ÚLTIMO que digas
+  const cs=[...l.matchAll(/no (?:queda )?operativo|inoperativo|sin terminar|pendiente de (?:terminar|finalizar)|no resuelta|operativo|funcionando/g)];
+  if(cs.length){const u=cs[cs.length-1][0];r.concl=/no (?:queda )?operativo|inoperativo/.test(u)?"inop":/sin terminar|pendiente/.test(u)?"sig":/no resuelta/.test(u)?"pend":"op"}
+  return r;
+};
+
+/* ---- horas extra: con entrada y salida se calculan solas (también de noche); nada de horas negativas ---- */
+const _guardarHX=guardarHoraExtra;
+guardarHoraExtra=function(){
+  const ent=$("hx_ent").value,sal=$("hx_sal").value,h=num($("hx_h").value);
+  if(!$("hx_h").value.trim()&&ent&&sal){let m=(+sal.slice(0,2)*60+ +sal.slice(3))-(+ent.slice(0,2)*60+ +ent.slice(3));if(m<=0)m+=1440;$("hx_h").value=String(Math.round(m/60*100)/100).replace(".",",")}
+  if(num($("hx_h").value)<0||/^-/.test($("hx_h").value.trim())){alert("Las horas no pueden ser negativas.");return}
+  if($("hx_h").value.trim()&&!num($("hx_h").value)){alert("Escribe las horas con números (p. ej. 2 o 1,5).");return}
+  _guardarHX();
+};
+
+/* ---- texto de observaciones: si lo retocas a mano, la app ya NO lo machaca (y puedes volver al automático) ---- */
+(function(){const o=$("obs");
+  const a=document.createElement("div");a.className="noprint";a.id="obsManInfo";a.style.cssText="font-size:12px;margin-top:4px;display:none";
+  a.innerHTML=`✎ Texto retocado a mano: ya no se cambia solo. <a href="#" onclick="delete $('obs').dataset.man;$('obsManInfo').style.display='none';genTexto();guardarBorradorPronto();return false">↺ Volver al texto automático</a>`;
+  o.after(a); o.addEventListener("input",()=>{o.dataset.man=1;a.style.display="block"})})();
+const _genTextoM=genTexto;
+genTexto=function(){const o=$("obs"),man=o.dataset.man,v=o.value;_genTextoM();if(man){o.value=v}$("obsManInfo").style.display=man?"block":"none"};
+const _datosParteM=datosParte; datosParte=function(){const d=_datosParteM();d.obsMan=!!$("obs").dataset.man;return d};
+const _restaurarM=restaurarBorrador;
+restaurarBorrador=function(k){const g=_restaurarM(k),d=LS.get("borrador_"+k,null);
+  if(d){if(d.obsMan){$("obs").dataset.man=1;if(d.campos&&d.campos.obs!=null)$("obs").value=d.campos.obs}else{delete $("obs").dataset.man;genTexto()}}return g};
+const _cargarFichaM=cargarFicha; cargarFicha=function(fr){delete $("obs").dataset.man;$("obsManInfo").style.display="none";_cargarFichaM(fr)};
+
+/* ---- calendario en móviles estrechos: solo el número del grupo (se lee entero) ---- */
+const _pintarCalM=pintarCal;
+pintarCal=function(){_pintarCalM();if(innerWidth<480)document.querySelectorAll("#calMes .tj").forEach(sp=>{const m=(sp.title||sp.textContent).match(/\d{3,5}/);
+  const ok=sp.textContent.startsWith("✔");sp.textContent=(ok?"✔":"")+(m?m[0]:sp.textContent.replace(/^✔\s*/,"").slice(0,4))})};
+
+/* ---- recuadro de la ficha en el parte: en el móvil, plegado a 3 líneas (toca para verlo entero) ---- */
+(function(){const s=document.createElement("style");s.textContent=`@media (max-width:600px){#fichaInfo{max-height:4.6em;overflow:hidden;position:relative;cursor:pointer}
+  #fichaInfo::after{content:"▾ ver detalles de la ficha";position:absolute;right:0;bottom:0;left:0;text-align:right;background:linear-gradient(transparent,#f0f7f2 45%);padding:10px 8px 2px;font-size:11px;color:var(--ok)}
+  #fichaInfo.abierta{max-height:none} #fichaInfo.abierta::after{content:none}}`;document.head.appendChild(s);
+  $("fichaInfo").addEventListener("click",e=>{if(e.target.tagName!=="A")$("fichaInfo").classList.toggle("abierta")})})();
 </script>
 </body>
 </html>
