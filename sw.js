@@ -1,7 +1,7 @@
 /* Service worker de «Parte Genesal»
    - Guarda la app en el móvil para que funcione SIN COBERTURA.
    - Recibe las fichas PDF que se comparten desde WhatsApp (Compartir → Parte). */
-const VERSION = "parte-v0.17";
+const VERSION = "parte-v0.17b";
 const APP = ["parte.html", "lector-fichas.js", "manifest.webmanifest", "icono-192.png", "icono-512.png",
   "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "vendor/jspdf.umd.min.js", "vendor/html2canvas.min.js"];
 

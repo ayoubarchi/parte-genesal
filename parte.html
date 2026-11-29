@@ -1819,7 +1819,7 @@ pintarCal=function(){_pintarCalM();if(innerWidth<480)document.querySelectorAll("
   const samsung=/SamsungBrowser/i.test(ua);
   const pintar=()=>{
     if(aviso){box.innerHTML=`<b>📲 Instala la app en el móvil</b><br><small>Funciona sin cobertura y aparece en «Compartir» de WhatsApp.</small>
-      <button class="pbtn" style="display:block;width:100%;margin-top:8px;background:var(--rojo,#c8102e);color:#fff;font-weight:700;padding:12px" id="btnInstalar">📲 Instalar Parte Genesal</button>`;
+      <button style="display:block;width:100%;margin-top:8px;background:#c8102e;color:#fff;font-weight:700;font-size:16px;padding:12px;border:0;border-radius:8px" id="btnInstalar">📲 Instalar Parte Genesal</button>`;
       $("btnInstalar").onclick=async()=>{aviso.prompt();const r=await aviso.userChoice;aviso=null;if(r.outcome==="accepted")box.remove();else pintar()};}
     else if(enWhats) box.innerHTML=`<b>📲 Para instalarla</b><br><small>Estás dentro de WhatsApp. Toca <b>⋮ → Abrir en Chrome</b> y desde Chrome sale el botón «Instalar».</small>`;
     else if(samsung) box.innerHTML=`<b>📲 Para instalarla</b><br><small>En Samsung Internet: toca <b>☰ → Añadir página a → Pantalla de inicio</b>. Mejor aún: ábrela en <b>Chrome</b>.</small>`;
